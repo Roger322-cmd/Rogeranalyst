@@ -1,0 +1,43 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Our Services</h2>
+        <img src="{% static 'images/service-banner1.png' %}" style="min-height: 30rem; min-width: 80%; max-width: 80%; margin-left: 10%"
+                alt="Our Services"
+                class="service-img">
+    <h2 class="service-title"></h2>
+    <div class="row">
+        {% for category in categories %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h4 class="card-title">{{ category.name }}
+                            
+                        </h4>
+                        <img src="{% static 'images/service-banner1.png' %}" style="min-height: 20rem; min-width: 40%; max-width: 40%; justify-content: center; margin-left: 30%;"
+                                alt="{{ category.name }}"
+                                class="service-img">
+                        <ul>
+                            {% for s in category.services.all %}
+                                <div class="service-menu">
+                                    <li class="mb-2">
+                                        <a href="{% url 'service-detail' s.slug %}">{{ s.title }}</a>
+                                        <span class="text-primary fw-bold"> — {{ s.currency }} {{ s.price }}</span>
+                                        {% if s.estimated_days %}<small class="text-muted"> • {{ s.estimated_days }} days</small>
+                                        {% endif %}
+                                    </li>
+                                </div>
+                            {% empty %}
+                                <li>No services in this category yet.</li>
+                            {% endfor %}
+                        </ul>
+                        <a href="{% url 'service-category' category.slug %}" class="btn btn-outline-primary btn-sm">View category</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+

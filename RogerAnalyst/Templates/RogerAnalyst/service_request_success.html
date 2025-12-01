@@ -1,0 +1,10 @@
+{% extends "RogerAnalyst/base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="alert alert-success">
+        <h4>Request submitted</h4>
+        <p>Thank you {{ request_obj.name }}. We received your request for <strong>{{ request_obj.service.title }}</strong>. We will contact {{ request_obj.email }} with payment instructions.</p>
+        <p><strong>Request ID:</strong> {{ request_obj.id }}</p>
+    </div>
+</div>
+{% endblock %}

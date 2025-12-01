@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+
+    <!--tsParticles CDN-->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/5.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" type="text/css" href="{% static 'RogerAnalyst/main.css' %}">
+
+    {% if title %}
+        <title>RogerAnalyst {{ title }}</title>
+    {% else %}
+        <title>RogerAnalyst</title>
+    {% endif %}
+</head>
+<body>
+    <header class="site-header">
+        <script>
+            tsParticles.load("navbar-bg", {
+                fullScreen: { enable: false},
+                particles: {
+                    number: { value: 50},
+                    color: {value: "#ffffff"},
+                    shape: { type: "circle"},
+                    opacity: { value 0.5},
+                    size: {value: 2},
+                    move: {
+                        enable: true,
+                        speed: 1,
+                        direction: "none",
+                        outModes: { default:"bounce"}
+                    },
+                    links: {
+                        enable: true,
+                        distance: 100,
+                        color: "#ffffff",
+                        opacity: 0.4,
+                        width: 1
+                    }
+                },
+                background: {
+                    color: "#0a3d62"
+                }
+            });
+        </script>
+        <nav class="navbar navbar-expand-md navbar-dark bg-steel fixed-top">
+            
+            
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center" href="{% url 'RogerAnalyst-home' %}"><img src="{% static 'images/logo.png' %}" style="height: 7rem; min-width: 20%; max-width: 100%; margin-left: 0.1%; border-radius: 10%; position: top;" alt="Our logo" class="logo-img"></a>
+                    <!-- logo on the right <div class="ms-auto"><img src="{% static 'images/logo.png' %}" alt="Logo" style="height: 50px; margin-left: 1000px; min-width: fit-content;"></div>-->
+                
+                
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarToggle" aria-controls="navbarToggle" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarToggle">
+                    <div class="navbar-nav mr-auto">
+                        <a class="nav-item nav-link" href="{% url 'RogerAnalyst-home' %}">Home</a>
+                    </div>
+                </div>
+            <!-- Navbar Right Side -->
+            <div class="navbar-nav">
+                {% if user.is_authenticated and user.is_superuser %}
+                    <a class="nav-item nav-link" href="{% url 'post-create' %}">Create new post</a>
+                {% endif %}
+
+                {% if user.is_authenticated %}
+                    <a class="nav-item nav-link" href="{% url 'profile' %}">Profile</a>
+                {% else %}
+                    <a class="nav-item nav-link" href="{% url 'login' %}">Login</a>
+                    <a class="nav-item nav-link" href="{% url 'register' %}">Register</a>
+                {% endif %}
+            </div>
+            </div>
+        </div>
+        </nav>
+    </header>
+    <main role="main" class="container">
+        <div class="row">
+            <div class="col-md-8">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% block content %}{% endblock %}
+            </div>
+        <div class="col-md-4">
+            <div class="content-section">
+            <div class="footnote">
+                <h3></h3>
+                
+                <p class='text-muted'>
+                    <ul class="list-group">
+                        <a class="nav-item nav-link" href="{% url 'portfolio' %}">View our Previous works </a>
+                        <li class="list-group-item list-group-item-light">Calendars</li>
+                        <div class="link1">
+                            <a class="nav-item nav-link" href="{% url 'RogerAnalyst-home' %}">Home</a>
+                            <a class="nav-item nav-link" href="{% url 'RogerAnalyst-about' %}">About</a>
+                        </div>
+                        {% if user.is_authenticated %}
+                            <div class="logout">
+                                <form method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                    <button type="submit">logout</button>
+                                </form>
+                            </div>
+                        {% else %}
+                            <a class="nav-item nav-link" href="{% url 'login' %}">Login</a>
+                            <a class="nav-item nav-link" href="{% url 'register' %}">Register</a>
+                        {% endif %}
+                        
+                    </ul>
+                </p>
+                    
+            </div>
+            </div>
+        </div>
+    </main>
+    <footer class="bottom-banner">
+        <div class="contact-info">
+            <h2>RogerAnalyst</h2>
+            <div class="sidebar-social">
+                <h4>Connect with us</h4>
+                <ul class="social-links">
+                    <li>
+                        <a href="https://www.linkedin.com/in/rodger-mtange-396017374/" target="_blank">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/@RodgerMtange" target="_blank">
+                            <i class="fab fa-youtube"></i> YouTube
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <p>Powered by RogData hub</P>
+
+        </div>
+    </footer>
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <!--tsParticles CDN-->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script>
+    document.getElementById("show-more-btn").addEventListener("click", function() {
+        document.getElementById("more-comments").style.display = "block";
+        this.style.display = "none"; // hide the button after expanding
+    });
+    </script>
+        
+</body>
+</html>

@@ -1,0 +1,103 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+{% block content %}
+<div class="welcome-post">
+    <h1 class="welcome">
+        Welcome to RogerAnalyst
+    </h1>
+    <div class="welcome">
+        <img src="{% static 'images/logo1.png' %}" style="height: 7rem; max-height: 7rem; min-width: 10rem; max-width: 10rem;"
+            alt="Our portfolio"
+            class="Welcome-img">
+        <h2 class="portfolio-title">There is no Future if we don't make good use of Data</h2>
+    </div>
+    <p class="welcome-description">
+        Here you will get high quality data analysis services for Affordable price at fast rate.
+    </p>
+</div>
+<div class="service-post">
+    <a href="{% url 'services-list' %}">
+        <img src="{% static 'images/service-banner.png' %}"
+            alt="Our Services"
+            class="service-img">
+        <h2 class="service-title">Explore Data analysis Services</h2>
+    </a>
+    <p class="service-description">
+        Discover services that I offer and how I can help you.
+    </p>
+</div>
+<div class="portfolio-post">
+    <a href="{% url 'portfolio' %}">
+        <img src="{% static 'images/portfolio-banner.png' %}" style="height: 7rem; max-height: 7rem; min-width: 10rem; max-width: 10rem;"
+            alt="Our portfolio"
+            class="portfolio-img">
+        <h2 class="portfolio-title">View My Previous work</h2>
+    </a>
+    <p class="portfolio-description">
+        Get to see what I've done before and build confidence with me.
+    </p>
+</div>
+        {% for post in posts %}
+            <article class="media content-section">
+                <div class="author">
+                    <img class="rounded-circle article-img" src="{{ post.author.profile.image.url }}" style="height: 2.5rem; min-width: 2.5rem; max-width: 2.5rem; margin-right: 70%">
+                    <div class="media-body">
+                        <div class="article-metadata">
+                            <a class="mr-2" href="{% url 'user-posts' post.author.username %}">{{ post.author }}</a>
+                            <small class="text-muted">{{ post.date_posted|date:"F d, Y" }}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-section">
+                        <h2><a class="article-title" href="{% url 'post-detail' post.id %}">{{ post.title }}</a></h2>
+                        <p class="article-content">{{ post.content }}
+                            {% if post.image %}
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <img src="{{ post.image.url }}" class="img-fluid rounded mt-2" alt="Post image" style="height: 50%; max-height: 50%; min-width: 50%; max-width: 50%;">
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if post.video %}
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <video control width="100%" class="mt-2">
+                                            <source src="{{ post.video.url }}" type="video/mp4" style="height: 10rem; min-width: 10rem;">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            {% if post.document %}
+                                <a href="{{ post.document.url }}" class="btn btn-outline-primary btn-sm mt-2">Download document</a>
+                            {% endif %}
+                        </p>
+                    <!-- Likes -->
+                    
+                </div>
+            </div>
+
+            </article>
+        {% endfor %}
+    
+    {% if is_paginated %}
+        {% if page_obj.has_previous %}
+            <a class="btn btn-outline-info mb-4"href="?page=1">First</a>
+            <a class="btn btn-outline-info mb-4"href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+                <a class="btn btn-info mb-4"href="?page={{ num }}">{{ num }}</a>
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <a class="btn btn-outline-info mb-4"href="?page={{ num }}">{{ num}}</a>
+            {% endif %}
+            
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+            <a class="btn btn-outline-info mb-4"href="?page={{ page_obj.next_page_number }}">Next</a>
+            <a class="btn btn-outline-info mb-4"href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+        {% endif %}
+    {% endif %}
+{% endblock content %}

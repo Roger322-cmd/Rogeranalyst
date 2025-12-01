@@ -1,0 +1,416 @@
+body {
+    background: linear-gradient(45deg, #ffffff, #eaeaeb, #4960e4);
+    color: #333333;
+    margin-top: 5rem;
+    margin: 0;
+    padding: 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.media content-section {
+    min-width: 1000px;
+    max-width: 1000px;
+    min-height: 1000px;
+    max-height: 1000px;
+    justify-content: center;
+    color: #f4f7f8;
+}
+
+.fab fa-youtube {
+    color: #9c020f;
+}
+
+.sidebar-social {
+    text-align: left;
+    max-width: fit-content;
+    color: #e3e3e3;
+    -webkit-text-fill-color: #e3e3e3;
+    min-height: 50px;
+    min-width: 50px;
+}
+
+#navbar-bg {
+    position: top;
+    top: 0;
+    left: 0;
+    width: 180%;
+    height: 100px;
+    z-index: 0;
+}
+
+.navbar {
+    background-image: url('/static/images/logo1.png');
+    position: top;
+    background:silver;
+    height: 180px;
+    z-index: 1;
+    margin-top: 0;
+    padding-top: 1;
+    padding-bottom: 3;
+    min-width: 100%;
+    max-width: 100%;
+    color: #007bff;
+    perspective: 100%;
+    
+}
+
+.navbar-brand img {
+    align-items: flex-end;
+    height: 100px;
+    width: 150px;
+    min-width: 150px;
+    margin-left: 100px;
+}
+
+h1, h3, h4, h5, h6 {
+    color: #444444;
+}
+
+h2 {
+    color:#428bca;
+    text-align: center;
+}
+
+ul {
+    margin: 0;
+}
+
+.bg-steel {
+    background-color: linear-gradient(to bottom, #010827, #537cec);
+    background-image: url('RogData/static/images/navbar-bg.png');
+}
+
+.site-header .navbar-nav .nav-link {
+    color: #3542f7;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    font-family: 'Franklin Gothic Medium';
+}
+
+.profile-img {
+    width: 12opx;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+}
+
+
+.site-header .navbar-nav .nav-link:hover {
+    color: #ffffff;
+}
+
+.navbar .navbar-brand {
+    text-align: justify;
+    margin-left: 3px;
+    font-size: 2rem;
+    max-width: 20px;
+    font: bold;
+    font-family: 'Franklin Gothic Medium';
+}
+
+.like {
+    margin-right: fit-content;
+    max-width: fit-content;
+}
+
+.site-header .navbar-nav .nav-link.active {
+    font-weight: 500;
+}
+
+.author {
+    margin-right: 5rem;
+    max-width: fit-content;
+    max-height: fit-content;
+    min-width: 100%;
+    min-height: fit-content;
+    padding-top: 1.5%;
+    margin-right: 0.5%;
+    text-align: start;
+
+}
+
+.footnote {
+    background-color: #043d66;
+    color: #e3e3e3;
+    min-width: 100%;
+    min-width: 100%;
+    min-height: fit-content;
+    -webkit-text-fill-color: #e3e3e3;
+}
+
+
+.logout {
+    -webkit-text-fill-color: #0b0a0a;
+}
+
+.list-group {
+    text-align: left;
+    max-width: fit-content;
+}
+.content-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-width: 100%;
+    min-height: fit-content;
+    max-height: fit-content;
+    background: #071e4186;
+    padding: fit-content;
+    padding-top: 1%;
+    border: 2px solid #99bdf3;
+    border-radius: 5px;
+    margin-bottom: 0.5%;
+    margin-top: 0.5%;
+    content: center;
+    place-content: center;
+    align-items: center;
+    justify-items: center;
+    font-family: Arial;
+}
+
+@media (max-width: 768px) {
+    .content-section img {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+.article-title {
+    color: #ffffff;
+}
+
+a.article-title:hover {
+    color: #428bca;
+    text-decoration: none;
+}
+
+
+.article-content {
+    -webkit-text-fill-color: #ffffff;
+    white-space: pre-line;
+    max-height:fit-content;
+    min-height: fit-content;
+    max-width: fit-content;
+    min-width: fit-content;
+}
+
+.article-img {
+    height: 65px;
+    width: 65px;
+    margin-right: 16px;
+}
+
+.article-metadata {
+    padding-bottom: 1px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #e3e3e3
+}
+
+.article-metadata a:hover {
+    color: #333;
+    text-decoration: none;
+}
+
+.article-svg {
+    width: 25px;
+    height: 25px;
+    vertical-align: middle;
+}
+
+.account-img {
+    height: 125px;
+    width: 125px;
+    margin-right: 20px;
+    margin-bottom: 16px;
+}
+
+.account-heading {
+    font-size: 2.5rem;
+}
+
+.post-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 10px;
+    object-fit: contain;
+}
+
+.post-thumbnail {
+    float: left;
+    width: 200px;
+    height: auto;
+    border-radius: 6px;
+    margin-top: 10px;
+    object-fit: cover;
+    box-shadow: 0 2px 6px rgba(0,0,0,0,1);
+}
+
+
+.comment {
+    background-color: #ccc;
+    color: #090909;
+    border-radius: 0.5%;
+    min-width: 70%;
+    text-align: initial;
+}
+
+.navbar-custom {
+    background-image: url('/static/images/navbar-bg.jpg');
+    background-size: cover;       /* makes the image fill the navbar */
+    background-position: center;  /* centers the image */
+    background-repeat: no-repeat; /* prevents tiling */
+}
+
+
+.card .card-title { font-weight: 600; }
+
+.card h-100 {
+    background-color: silver;
+    color: #5442f7;
+}
+
+.text-primary { color: #007bff !important; }
+
+
+.fee-tag { background:#f1f5f9; padding:6px 8px; border-radius:6px; font-weight:600; }
+
+.card-body {
+    background-color: rgba(36, 103, 165, 0.164);
+    justify-items: center;
+    color: black;
+    text-align: justify;
+    max-width: 90%;
+    min-width: 90%;
+}
+
+.service-menu {
+    background-color: silver;
+    min-height: 4rem;
+    min-width: fit-content;
+}
+.service-post {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    background: silver;
+    max-height: 250px;
+    font-size: medium;
+}
+.service-post a {
+    text-decoration: none;
+    color: inherit;
+}
+.service-img {
+    width: 100%;
+    max-width: 500px; /* medium size */
+    height: 100px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    max-width: 100px;
+    max-height: 100px;
+    background-color: #03243b;
+}
+.service-title {
+    font-size: 22px;
+    margin-top: 10px;
+}
+.service-description {
+    font-size: 16px;
+    color: #555;
+}
+
+.card-body {
+    max-width: 100%;
+}
+
+.portfolio-post {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    background: #03243b;
+    max-height: 250px;
+    font-size: medium;
+    -webkit-text-fill-color: #f1f5f9;
+}
+
+.welcome-post {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    max-height: 250px;
+    font-size: medium;
+    -webkit-text-fill-color: #061829;
+}
+.welcome-img {
+    width: 100%;
+    max-width: 500px; /* medium size */
+    height: 100px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    max-width: 100px;
+    max-height: 100px;
+}
+
+.portfolio-title {
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.portfolio-description {
+    font-size: 16px;
+    color: #555;
+}
+
+.portfolio-img {
+    width: 100%;
+    max-width: 500px; /* medium size */
+    height: 100px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    max-width: 100px;
+    max-height: 100px;
+    background-color: #03243b;
+}
+
+.portfolio-post a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.ourstory-post {
+    background-color: #fdfeff;
+    color: #fdfeff;
+    -webkit-text-fill-color: #0b0a0a;
+}
+
+.logo1-img {
+    place-content: center;
+    align-items: center;
+}
+
+.bottom-banner {
+    position: bottom;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color:#020618;
+    color: #fff;
+    padding: 10px;
+
+}
+
+.form-group {
+    background-color:  silver
+}
