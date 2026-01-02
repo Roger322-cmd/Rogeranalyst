@@ -3,7 +3,6 @@
 
 set -o errexit
 
-pip install -r runtime.txt
 pip install -r requirements.txt
 
 
