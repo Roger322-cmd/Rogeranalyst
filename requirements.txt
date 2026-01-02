@@ -1,4 +1,4 @@
-Django==6.0.1
+Django==6.0
 django-allauth==0.63.3
 django-crispy-forms==2.1
 crispy-bootstrap5==0.7
