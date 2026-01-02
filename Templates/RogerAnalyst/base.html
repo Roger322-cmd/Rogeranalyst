@@ -1,0 +1,309 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Charset & viewport -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Basic SEO -->
+    <meta name="description" content="RogerAnalyst provides powerful Excel tools, data cleaning, dashboards, analytics, and professional data services.">
+    <meta name="keywords" content="data analysis, excel tools, dashboards, data cleaning, analytics, Kenya, RogerAnalyst">
+    <meta name="author" content="RogerAnalyst">
+
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:title" content="RogerAnalyst - Data Tools & Analytics">
+    <meta property="og:description" content="Upload, clean, analyze, and visualize your data with powerful Excel tools and dashboards.">
+    <meta property="og:image" content="{% static 'images/logo.png' %}">
+    <meta property="og:url" content="https://Rogeranalyst.com/">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RogerAnalyst - Data Tools & Analytics">
+    <meta name="twitter:description" content="Powerful Excel tools and dashboards for data-driven decisions.">
+    <meta name="twitter:image" content="{% static 'images/logo.png' %}">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://Rogeranalyst.com">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'images/logo.png' %}" type="image/png">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'RogerAnalyst/main.css' %}">
+
+    <!-- Title -->
+    <title>{% if title %}RogerAnalyst {{ title }}{% else %}RogerAnalyst{% endif %}</title>
+
+    <!-- Structured Data (schema.org) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "RogerAnalyst",
+      "url": "https://Rogeranalystcom/",
+      "logo": "https://Rogeranalyst.com{% static 'images/logo.png' %}",
+      "description": "Data analysis, Excel automation, dashboards, and data cleaning services.",
+      "sameAs": [
+        "https://www.linkedin.com/in/rodger-mtange-396017374/",
+        "https://www.youtube.com/@RodgerMtange"
+      ]
+    }
+    </script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Particle background container (optional) -->
+    <div id="navbar-bg">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+
+                <a class="navbar-brand d-flex align-items-center" href="{% url 'RogerAnalyst-home' %}">
+                    <img src="{% static 'images/logo.png' %}"
+                         alt="RogerAnalyst logo"
+                         class="img-fluid"
+                         style="height:55px; border-radius:10%;"
+                         loading="lazy">
+                    <span class="ms-2 fw-bold">RogerAnalyst</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto">
+                        {% if user.is_authenticated and user.is_superuser %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'post-create' %}">Create Post</a>
+                            </li>
+                        {% endif %}
+
+                        {% if user.is_authenticated %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'profile' %}">Profile</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'login' %}">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{% url 'register' %}">Register</a>
+                            </li>
+                        {% endif %}
+                        <li class="nav-item">
+                                <a class="nav-link" href="{% url 'template-list' %}">Excel Templates
+                                </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'excel_upload' %}">Excel Tools</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'portfolio' %}">Portfolio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'RogerAnalyst-about' %}">About</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </div>
+
+    <!-- Main content -->
+    <main class="container my-4 flex-grow-1">
+        <div class="row g-4">
+
+            <!-- Main column -->
+            <div class="col-lg-8 col-md-12">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% block content %}{% endblock %}
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar-glass" data-aos="fade-left">
+                <h5 class="sidebar-title">Quick Links</h5>
+
+                <ul class="sidebar-list">
+                        <li><a href="{% url 'portfolio' %}"><i class="fa-solid fa-briefcase"></i> Portfolio</a></li>
+                        <li><a href="{% url 'RogerAnalyst-home' %}"><i class="fa-solid fa-house"></i> Home</a></li>
+                        <li><a href="{% url 'RogerAnalyst-about' %}"><i class="fa-solid fa-circle-info"></i> About</a></li>
+
+                        {% if user.is_authenticated %}
+                        <li>
+                                <form method="post" action="{% url 'logout' %}">
+                                        {% csrf_token %}
+                                        <button class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                                </form>
+                        </li>
+                        {% else %}
+                        <li><a href="{% url 'login' %}"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
+                        <li><a href="{% url 'register' %}"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+                        {% endif %}
+                </ul>
+            </aside>
+
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container text-center">
+            <h4 class="fw-bold mb-2">RogerAnalyst</h4>
+
+            <div class="mt-2 mb-3">
+                <a href="https://www.linkedin.com/in/rodger-mtange-396017374/" class="text-light me-3" target="_blank" rel="noopener">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://www.youtube.com/@RodgerMtange" class="text-light" target="_blank" rel="noopener">
+                    <i class="fab fa-youtube"></i> YouTube
+                </a>
+                <a href="#" onclick="localStorage.removeItem('ra_cookie_consent'); location.reload();">
+    Manage Cookies
+                </a>
+                <a href="{% url 'legal-page' 'privacy-policy' %}" class="me-3">Privacy Policy
+                </a>
+                <a href="{% url 'legal-page' 'cookies-policy' %}">Cookies Policy
+                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'data-access' %}">Request My Data</a>
+                    <a href="{% url 'delete-my-data' %}">Delete My Data</a>
+                {% endif %}
+                <a href="#" id="open-cookie-preferences">Cookie Preferences</a>
+                
+            </div>
+
+            <p class="mb-0" styles="font-size: smaller;"></p>
+        </div>
+
+            <p class="mb-0"> ©️ Rogeranalyst 2025                     Powered by RogData Hub</p>
+        </div>
+    </footer>
+<div id="cookie-preferences-modal" class="cookie-modal">
+    <div class="cookie-modal-content">
+        <h3>Cookie Preferences</h3>
+        <p>You can manage your cookie preferences below.</p>
+
+        <div class="cookie-option">
+            <label>
+                <strong>Essential Cookies</strong> (Always Active)
+            </label>
+            <p class="cookie-desc">
+                Required for security, navigation, and core functionality.
+            </p>
+        </div>
+
+        <div class="cookie-option">
+            <label>
+                <input type="checkbox" id="analytics-cookies">
+                Enable Analytics Cookies
+            </label>
+            <p class="cookie-desc">
+                Helps us understand how visitors use the site.
+            </p>
+        </div>
+
+        <div class="cookie-option">
+            <label>
+                <input type="checkbox" id="functional-cookies">
+                Enable Functional Cookies
+            </label>
+            <p class="cookie-desc">
+                Remembers your preferences and improves your experience.
+            </p>
+        </div>
+
+        <div class="cookie-modal-actions">
+            <button id="save-cookie-preferences" class="btn-neo">Save Preferences</button>
+            <button id="close-cookie-modal" class="btn-outline">Cancel</button>
+        </div>
+    </div>
+</div>
+
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- tsParticles -->
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.tsParticles && document.getElementById("navbar-bg")) {
+                tsParticles.load("navbar-bg", {
+                    fullScreen: { enable: false },
+                    particles: {
+                        number: { value: 50 },
+                        color: { value: "#ffffff" },
+                        shape: { type: "circle" },
+                        opacity: { value: 0.5 },
+                        size: { value: 2 },
+                        move: {
+                            enable: true,
+                            speed: 1,
+                            direction: "none",
+                            outModes: { default: "bounce" }
+                        },
+                        links: {
+                            enable: true,
+                            distance: 100,
+                            color: "#ffffff",
+                            opacity: 0.4,
+                            width: 1
+                        }
+                    },
+                    background: {
+                        color: "transparent"
+                    }
+                });
+            }
+
+            // Safe "show more" handler (only if element exists)
+            const showMoreBtn = document.getElementById("show-more-btn");
+            if (showMoreBtn) {
+                showMoreBtn.addEventListener("click", function () {
+                    const moreComments = document.getElementById("more-comments");
+                    if (moreComments) {
+                        moreComments.style.display = "block";
+                    }
+                    this.style.display = "none";
+                });
+            }
+        });
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+  AOS.init({
+    duration: 900,
+    once: true
+  });
+    </script>
+
+<div id="cookie-banner-container"></div>
+<script src="{% static 'js/cookies.js' %}"></script>
+
+</body>
+</html>

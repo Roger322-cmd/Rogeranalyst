@@ -2,51 +2,167 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.models import User
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-from django.http import HttpResponse
-from .models import Post, Comment, Category, Service, ServiceRequest, PortfolioCategory, PortfolioItem
+from django.http import HttpResponse, JsonResponse
+import json
+from .models import Post, Comment, Category, Service, ServiceRequest, PortfolioCategory, PortfolioItem, LegalPage, DataAccessRequest, DataDeletionRequest
+
 from django.contrib.auth.decorators import login_required
-from .forms import ServiceRequestForm
+from .forms import ServiceRequestForm, DataAccessForm, DataDeletionForm
 from django.urls import reverse
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
+from excel_shop.models import ExcelTemplate
+from django.core.mail import send_mail
+
+
+import logging
+logger = logging.getLogger("csp")
+
+def csp_report(request):
+    try:
+        data = json.loads(request.body.decode("utf-8"))
+        logger.warning(json.dumps(data))
+    except Exception as e:
+        logger.error(f"CSP report error: {e}")
+
+    return JsonResponse({"status": "ok"})
+
+
+# -----------------------------
+# DATA ACCESS REQUEST
+# -----------------------------
+def data_access_request(request):
+    if request.method == "POST":
+        form = DataAccessForm(request.POST)
+        if form.is_valid():
+            req = form.save()
+
+            # Send verification email
+            send_mail(
+                "Verify Your Data Access Request",
+                f"Click the link to verify your request:\n"
+                f"http://127.0.0.1:8000/verify-access/{req.verification_code}/",
+                "mtangerodger@gmail.com",
+                [req.email],
+                fail_silently=True,
+            )
+
+            return render(request, "RogerAnalyst/request_submitted.html")
+    else:
+        form = DataAccessForm()
+
+    return render(request, "RogerAnalyst/data_access_form.html", {"form": form})
+
+
+def verify_access_request(request, code):
+    req = get_object_or_404(DataAccessRequest, verification_code=code)
+    req.verified = True
+    req.save()
+    return render(request, "RogerAnalyst/verified.html")
+
+
+# -----------------------------
+# DELETE MY DATA REQUEST
+# -----------------------------
+def delete_my_data(request):
+    if request.method == "POST":
+        form = DataDeletionForm(request.POST)
+        if form.is_valid():
+            req = form.save()
+
+            send_mail(
+                "Verify Your Data Deletion Request",
+                f"Click the link to verify your request:\n"
+                f"http://127.0.0.1:8000/verify-delete/{req.verification_code}/",
+                "rogeranalyst@gmail.com",
+                [req.email],
+                fail_silently=True,
+            )
+
+            return render(request, "RogerAnalyst/request_submitted.html")
+    else:
+        form = DataDeletionForm()
+
+    return render(request, "RogerAnalyst/delete_my_data.html", {"form": form})
+
+
+def verify_delete_request(request, code):
+    req = get_object_or_404(DataDeletionRequest, verification_code=code)
+    req.verified = True
+    req.save()
+    return render(request, "RogerAnalyst/verified.html")
 
 
 
+def legal_page_view(request, slug):
+    page = get_object_or_404(LegalPage, slug=slug, is_active=True)
+    return render(request, "RogerAnalyst/legal_page.html", {"page": page})
 
-
+# ============================
+# HOMEPAGE (Function-Based View)
+# ============================
 def home(request):
+    featured_templates = ExcelTemplate.objects.filter(is_active=True)[:3]
+
     context = {
-        'posts': Post.objects.all()
+        'posts': Post.objects.all(),
+        'featured_templates': featured_templates
     }
     return render(request, 'RogerAnalyst/home.html', context)
 
+
+
+# ============================
+# HOMEPAGE (Class-Based View)
+# ============================
 class PostListView(ListView):
     model = Post
-    template_name = 'RogerAnalyst/home.html' # <app>/<model>_<viewtype>.html
+    template_name = 'RogerAnalyst/home.html'  # <app>/<model>_<viewtype>.html
     context_object_name = 'posts'
     ordering = ['-date_posted']
     paginate_by = 5
-    
+
+    # Add featured templates to homepage context
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['featured_templates'] = ExcelTemplate.objects.filter(is_active=True)[:3]
+        return context
+
+
+
+# ============================
+# USER POSTS LIST VIEW
+# ============================
 class UserPostListView(ListView):
     model = Post
-    template_name = 'RogerAnalyst/user_posts.html' # <app>/<model>_<viewtype>.html
+    template_name = 'RogerAnalyst/user_posts.html'
     context_object_name = 'posts'
     paginate_by = 5
-    
+
     def get_queryset(self):
         user = get_object_or_404(User, username=self.kwargs.get('username'))
         return Post.objects.filter(author=user).order_by('-date_posted')
 
+
+
+# ============================
+# POST DETAIL VIEW
+# ============================
 class PostDetailView(DetailView):
     model = Post
 
+
+
+# ============================
+# POST CREATE VIEW
+# ============================
 class PostCreateView(LoginRequiredMixin, UserPassesTestMixin, CreateView):
     model = Post
     fields = ['title', 'content', 'image', 'video', 'document']
-    
+
     def test_func(self):
         return self.request.user.is_superuser
-    
+
     def form_valid(self, form):
         form.instance.author = self.request.user
         return super().form_valid(form)

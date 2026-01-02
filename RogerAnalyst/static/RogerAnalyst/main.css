@@ -1,416 +1,962 @@
+/* --------------------------------------------------
+   GLOBAL STYLES
+-------------------------------------------------- */
 body {
     background: linear-gradient(45deg, #ffffff, #eaeaeb, #4960e4);
-    color: #333333;
-    margin-top: 5rem;
+    color: #333;
     margin: 0;
     padding: 0;
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    overflow-x: hidden;
 }
 
-.media content-section {
-    min-width: 1000px;
-    max-width: 1000px;
-    min-height: 1000px;
-    max-height: 1000px;
-    justify-content: center;
-    color: #f4f7f8;
+/* Smooth animations */
+* {
+    transition: 0.2s ease-in-out;
 }
 
-.fab fa-youtube {
-    color: #9c020f;
+/* --------------------------------------------------
+   NAVBAR
+-------------------------------------------------- */
+.navbar {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(6px);
+    position: relative;
+    z-index: 9999; /* always above hero banner */
+
 }
 
-.sidebar-social {
-    text-align: left;
-    max-width: fit-content;
-    color: #e3e3e3;
-    -webkit-text-fill-color: #e3e3e3;
-    min-height: 50px;
-    min-width: 50px;
+.navbar-collapse {
+    position: relative;
+    z-index: 99999;
+    background: rgba(0,0,0,0.85); /* optional: makes dropdown readable */
+    backdrop-filter: blur(6px);
 }
 
+
+.navbar-brand img {
+    height: 55px;
+    width: auto;
+    border-radius: 10%;
+}
+
+.navbar-nav .nav-link {
+    color: #3542f7 !important;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #ffffff !important;
+}
+
+/* --------------------------------------------------
+   PARTICLE BACKGROUND
+-------------------------------------------------- */
 #navbar-bg {
-    position: top;
-    top: 0;
-    left: 0;
-    width: 180%;
-    height: 100px;
+    width: 100%;
+    height: 120px;
+    position: relative;
     z-index: 0;
 }
 
-.navbar {
-    background-image: url('/static/images/logo1.png');
-    position: top;
-    background:silver;
-    height: 180px;
-    z-index: 1;
-    margin-top: 0;
-    padding-top: 1;
-    padding-bottom: 3;
-    min-width: 100%;
-    max-width: 100%;
-    color: #007bff;
-    perspective: 100%;
+/* --------------------------------------------------
+   HEADINGS
+-------------------------------------------------- */
+h1, h3, h4, h5, h6 {
+    color: #444;
     
 }
 
-.navbar-brand img {
-    align-items: flex-end;
-    height: 100px;
-    width: 150px;
-    min-width: 150px;
-    margin-left: 100px;
-}
-
-h1, h3, h4, h5, h6 {
-    color: #444444;
-}
-
 h2 {
-    color:#428bca;
+    color: whitesmoke;
     text-align: center;
+    -webkit-text-stroke: 1px black
 }
 
-ul {
-    margin: 0;
-}
-
-.bg-steel {
-    background-color: linear-gradient(to bottom, #010827, #537cec);
-    background-image: url('RogData/static/images/navbar-bg.png');
-}
-
-.site-header .navbar-nav .nav-link {
-    color: #3542f7;
-    font-size: 1.2rem;
-    font-weight: 500;
-    letter-spacing: 0.3px;
-    font-family: 'Franklin Gothic Medium';
-}
-
-.profile-img {
-    width: 12opx;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 2px solid #ccc;
-}
-
-
-.site-header .navbar-nav .nav-link:hover {
-    color: #ffffff;
-}
-
-.navbar .navbar-brand {
-    text-align: justify;
-    margin-left: 3px;
-    font-size: 2rem;
-    max-width: 20px;
-    font: bold;
-    font-family: 'Franklin Gothic Medium';
-}
-
-.like {
-    margin-right: fit-content;
-    max-width: fit-content;
-}
-
-.site-header .navbar-nav .nav-link.active {
-    font-weight: 500;
-}
-
-.author {
-    margin-right: 5rem;
-    max-width: fit-content;
-    max-height: fit-content;
-    min-width: 100%;
-    min-height: fit-content;
-    padding-top: 1.5%;
-    margin-right: 0.5%;
-    text-align: start;
-
-}
-
-.footnote {
-    background-color: #043d66;
-    color: #e3e3e3;
-    min-width: 100%;
-    min-width: 100%;
-    min-height: fit-content;
-    -webkit-text-fill-color: #e3e3e3;
-}
-
-
-.logout {
-    -webkit-text-fill-color: #0b0a0a;
-}
-
-.list-group {
-    text-align: left;
-    max-width: fit-content;
-}
+/* --------------------------------------------------
+   CONTENT SECTION (SIDEBAR + CARDS)
+-------------------------------------------------- */
 .content-section {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    max-width: 100%;
-    min-width: 100%;
-    min-height: fit-content;
-    max-height: fit-content;
-    background: #071e4186;
-    padding: fit-content;
-    padding-top: 1%;
+    background: rgba(7, 30, 65, 0.55);
     border: 2px solid #99bdf3;
-    border-radius: 5px;
-    margin-bottom: 0.5%;
-    margin-top: 0.5%;
-    content: center;
-    place-content: center;
-    align-items: center;
-    justify-items: center;
-    font-family: Arial;
+    border-radius: 8px;
+    padding: 1.2rem;
+    text-align: center;
+    width: 100%;
+    color: #fff;
 }
 
+.content-section img {
+    max-width: 100%;
+    border-radius: 6px;
+}
+
+/* Mobile optimization */
 @media (max-width: 768px) {
-    .content-section img {
-        width: 100%;
-        max-width: 300px;
+    .content-section {
+        padding: 1rem;
     }
 }
 
+@media (max-width: 768px) {
+    .hero-banner {
+        padding: 3rem 1rem;
+        margin-top: 5rem;
+    }
+}
+
+
+/* --------------------------------------------------
+   SIDEBAR
+-------------------------------------------------- */
+.list-group {
+    width: 100%;
+}
+
+.list-group-item {
+    background: rgba(255, 255, 255, 0.1);
+    color: blue;
+    border: none;
+}
+
+.list-group-item a {
+    color: #e3e3e3;
+    text-decoration: none;
+}
+
+.list-group-item:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+.bottom-banner,
+footer {
+    background-color: #020618;
+    color: #fff;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #428bca;
+}
+
+/* --------------------------------------------------
+   POSTS / ARTICLES
+-------------------------------------------------- */
 .article-title {
     color: #ffffff;
 }
 
-a.article-title:hover {
+.article-title:hover {
     color: #428bca;
-    text-decoration: none;
 }
 
-
 .article-content {
-    -webkit-text-fill-color: #ffffff;
+    color: #ffffff;
     white-space: pre-line;
-    max-height:fit-content;
-    min-height: fit-content;
-    max-width: fit-content;
-    min-width: fit-content;
 }
 
 .article-img {
     height: 65px;
     width: 65px;
-    margin-right: 16px;
-}
-
-.article-metadata {
-    padding-bottom: 1px;
-    margin-bottom: 4px;
-    border-bottom: 1px solid #e3e3e3
-}
-
-.article-metadata a:hover {
-    color: #333;
-    text-decoration: none;
-}
-
-.article-svg {
-    width: 25px;
-    height: 25px;
-    vertical-align: middle;
-}
-
-.account-img {
-    height: 125px;
-    width: 125px;
-    margin-right: 20px;
-    margin-bottom: 16px;
-}
-
-.account-heading {
-    font-size: 2.5rem;
-}
-
-.post-image {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-    margin-top: 10px;
-    object-fit: contain;
-}
-
-.post-thumbnail {
-    float: left;
-    width: 200px;
-    height: auto;
-    border-radius: 6px;
-    margin-top: 10px;
+    border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 2px 6px rgba(0,0,0,0,1);
 }
 
-
-.comment {
-    background-color: #ccc;
-    color: #090909;
-    border-radius: 0.5%;
-    min-width: 70%;
-    text-align: initial;
-}
-
-.navbar-custom {
-    background-image: url('/static/images/navbar-bg.jpg');
-    background-size: cover;       /* makes the image fill the navbar */
-    background-position: center;  /* centers the image */
-    background-repeat: no-repeat; /* prevents tiling */
-}
-
-
-.card .card-title { font-weight: 600; }
-
-.card h-100 {
-    background-color: silver;
-    color: #5442f7;
-}
-
-.text-primary { color: #007bff !important; }
-
-
-.fee-tag { background:#f1f5f9; padding:6px 8px; border-radius:6px; font-weight:600; }
-
-.card-body {
-    background-color: rgba(36, 103, 165, 0.164);
-    justify-items: center;
-    color: black;
-    text-align: justify;
-    max-width: 90%;
-    min-width: 90%;
-}
-
-.service-menu {
-    background-color: silver;
-    min-height: 4rem;
-    min-width: fit-content;
-}
-.service-post {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 20px;
-    text-align: center;
-    background: silver;
-    max-height: 250px;
-    font-size: medium;
-}
-.service-post a {
-    text-decoration: none;
-    color: inherit;
-}
-.service-img {
-    width: 100%;
-    max-width: 500px; /* medium size */
-    height: 100px;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    max-width: 100px;
-    max-height: 100px;
-    background-color: #03243b;
-}
-.service-title {
-    font-size: 22px;
-    margin-top: 10px;
-}
-.service-description {
-    font-size: 16px;
-    color: #555;
-}
-
-.card-body {
+.post-image,
+.post-thumbnail {
     max-width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
 }
 
-.portfolio-post {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 20px;
-    text-align: center;
-    background: #03243b;
-    max-height: 250px;
-    font-size: medium;
-    -webkit-text-fill-color: #f1f5f9;
+/* --------------------------------------------------
+   CARDS
+-------------------------------------------------- */
+.card {
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.85);
 }
 
-.welcome-post {
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 15px;
-    margin-bottom: 20px;
-    text-align: center;
-    max-height: 250px;
-    font-size: medium;
-    -webkit-text-fill-color: #061829;
+.card-body {
+    background: rgba(36, 103, 165, 0.12);
+    color: #000;
+    text-align: justify;
 }
-.welcome-img {
+
+.card-title {
+    font-weight: 600;
+}
+
+/* --------------------------------------------------
+   TABLES
+-------------------------------------------------- */
+table {
     width: 100%;
-    max-width: 500px; /* medium size */
+    border-collapse: collapse;
+}
+
+th {
+    background: #000;
+    color: #fff;
+    padding: 10px;
+}
+
+td {
+    padding: 8px;
+    background: #fff;
+}
+
+/* --------------------------------------------------
+   SERVICES / PORTFOLIO
+-------------------------------------------------- */
+.service-post,
+.portfolio-post,
+.welcome-post {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    background: rgba(3, 36, 59, 0.8);
+    color: #f1f5f9;
+}
+
+.service-img,
+.portfolio-img,
+.welcome-img {
+    width: 100px;
     height: 100px;
-    border-radius: 5px;
+    border-radius: 6px;
+    object-fit: cover;
     margin-bottom: 10px;
-    max-width: 100px;
-    max-height: 100px;
 }
 
-.portfolio-title {
-    font-size: 22px;
-    margin-top: 10px;
+/* --------------------------------------------------
+   COMMENTS
+-------------------------------------------------- */
+.comment {
+    background: #ccc;
+    color: #090909;
+    border-radius: 6px;
+    padding: 10px;
+    width: 100%;
 }
 
-.portfolio-description {
-    font-size: 16px;
-    color: #555;
+/* --------------------------------------------------
+   FORMS
+-------------------------------------------------- */
+.form-group {
+    background: silver;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* --------------------------------------------------
+   UTILITIES
+-------------------------------------------------- */
+.text-primary {
+    color: #007bff !important;
+}
+
+.fee-tag {
+    background: #f1f5f9;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.logo1-img {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+
+
+/* --------------------------------------------------
+   GLASSMORPHISM SIDEBAR
+-------------------------------------------------- */
+.sidebar-glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    color: #blue;
+}
+
+.sidebar-title {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: blue;
+}
+
+.sidebar-list {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-list li {
+    margin-bottom: 12px;
+}
+
+.sidebar-list a {
+    color: blue;
+    text-decoration: none;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sidebar-list a:hover {
+    color: #99bdf3;
+    transform: translateX(4px);
+}
+
+/* Logout button */
+.logout-btn {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: blue;
+    width: 100%;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+/* --------------------------------------------------
+   PORTFOLIO CARDS (GLASSMORPHISM)
+-------------------------------------------------- */
+.portfolio-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
 }
 
 .portfolio-img {
     width: 100%;
-    max-width: 500px; /* medium size */
-    height: 100px;
-    border-radius: 5px;
-    margin-bottom: 10px;
-    max-width: 100px;
-    max-height: 100px;
-    background-color: #03243b;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
 }
 
-.portfolio-post a {
+.btn-glass {
+    background: rgba(255,255,255,0.25);
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: blue;
     text-decoration: none;
-    color: inherit;
+    display: inline-block;
+    transition: 0.3s;
 }
 
-.ourstory-post {
-    background-color: #fdfeff;
-    color: #fdfeff;
-    -webkit-text-fill-color: #0b0a0a;
+.btn-glass:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.05);
 }
 
-.logo1-img {
-    place-content: center;
+/* --------------------------------------------------
+   CATEGORY ICONS + PRICING BADGES
+-------------------------------------------------- */
+.category-icon {
+    background: #4960e4;
+    color: #fff;
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+}
+
+.price-badge {
+    background: #0a3d62;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* --------------------------------------------------
+   NEUMORPHISM BUTTONS
+-------------------------------------------------- */
+.btn-neo {
+    background: #eaeaeb;
+    border-radius: 12px;
+    padding: 10px 18px;
+    box-shadow: 6px 6px 12px #c5c5c5,
+                -6px -6px 12px #ffffff;
+    border: none;
+}
+
+.btn-neo:hover {
+    box-shadow: inset 6px 6px 12px #c5c5c5,
+                inset -6px -6px 12px #ffffff;
+}
+
+
+
+/* --------------------------------------------------
+   FILTER CHIPS
+-------------------------------------------------- */
+.filter-chip {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    color: #3542f7;
+    border: 1px solid #99bdf3;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.filter-chip:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+.filter-chip.active {
+    background: #4960e4;
+    color: #fff;
+}
+
+/* --------------------------------------------------
+   PORTFOLIO CARDS (Glassmorphism)
+-------------------------------------------------- */
+.portfolio-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+.portfolio-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+/* --------------------------------------------------
+   PORTFOLIO CONTENT
+-------------------------------------------------- */
+.portfolio-title a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.portfolio-title a:hover {
+    color: #99bdf3;
+}
+
+.category-badge {
+    background: #0a3d62;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+/* --------------------------------------------------
+   GALLERY CARDS
+-------------------------------------------------- */
+.gallery-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* --------------------------------------------------
+   GLASS BUTTON
+-------------------------------------------------- */
+.btn-glass {
+    background: rgba(255,255,255,0.25);
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn-glass:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------
+   TEMPLATE SHOP: FILTER CHIPS
+-------------------------------------------------- */
+.filter-chip {
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(8px);
+    color: #3542f7;
+    border: 1px solid #99bdf3;
+    text-decoration: none;
+    font-weight: 500;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    transition: 0.3s ease;
+}
+
+.filter-chip:hover {
+    background: rgba(255,255,255,0.35);
+    transform: scale(1.05);
+}
+
+.filter-chip.active {
+    background: #4960e4;
+    color: #fff;
+}
+
+/* --------------------------------------------------
+   TEMPLATE CARDS (GLASSMORPHISM)
+-------------------------------------------------- */
+.portfolio-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+.portfolio-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+/* --------------------------------------------------
+   TEMPLATE CONTENT
+-------------------------------------------------- */
+.portfolio-title a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.portfolio-title a:hover {
+    color: #99bdf3;
+}
+
+.portfolio-description {
+    color: #e3e3e3;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* --------------------------------------------------
+   CATEGORY BADGE + PRICE BADGE
+-------------------------------------------------- */
+.category-badge {
+    background: #0a3d62;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.price-badge {
+    background: #4960e4;
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+/* --------------------------------------------------
+   GLASS BUTTON
+-------------------------------------------------- */
+.btn-glass {
+    background: rgba(255,255,255,0.25);
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: blue;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.btn-glass:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------
+   NEUMORPHISM BUTTON
+-------------------------------------------------- */
+.btn-neo {
+    background: #eaeaeb;
+    border-radius: 12px;
+    padding: 10px 18px;
+    box-shadow: 6px 6px 12px #c5c5c5,
+                -6px -6px 12px #ffffff;
+    border: none;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: 600;
+    color: blue;
+    transition: 0.3s ease;
+}
+
+.btn-neo:hover {
+    box-shadow: inset 6px 6px 12px #c5c5c5,
+                inset -6px -6px 12px #ffffff;
+    transform: scale(1.02);
+}
+
+/* --------------------------------------------------
+   REVIEW STYLING
+-------------------------------------------------- */
+.comment {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.comment strong {
+    font-weight: bold;
+    color: #99bdf3;
+}
+
+.comment .text-warning {
+    font-size: 1rem;
+}
+
+/* --------------------------------------------------
+   GALLERY IMAGE
+-------------------------------------------------- */
+.gallery-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* --------------------------------------------------
+   FORM STYLING
+-------------------------------------------------- */
+.content-section form .form-label {
+    font-weight: 600;
+    color: #e3e3e3;
+}
+
+.content-section form .form-control,
+.content-section form .form-select {
+    background-color: rgba(255,255,255,0.1);
+    border: 1px solid #99bdf3;
+    color: #fff;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.content-section form .form-control::placeholder {
+    color: #ccc;
+}
+
+.content-section form .form-control:focus {
+    border-color: #4960e4;
+    box-shadow: 0 0 0 0.2rem rgba(73, 96, 228, 0.25);
+}
+
+/* --------------------------------------------------
+   AOS ANIMATION OVERRIDES
+-------------------------------------------------- */
+[data-aos] {
+    transition-property: transform, opacity;
+    transition-duration: 0.6s;
+    transition-timing-function: ease-out;
+}
+
+/* --------------------------------------------------
+   HERO BANNER
+-------------------------------------------------- */
+.hero-banner {
+    background: linear-gradient(45deg, #071e41, #4960e4);
+    padding: 5rem 1rem;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 12rem; /* pushes hero down below navbar */
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    margin-bottom: 3rem;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+.hero-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    color: #e3e3e3;
+}
+
+.hero-btn {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+}
+
+/* --------------------------------------------------
+   FEATURED TEMPLATES
+-------------------------------------------------- */
+.featured-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    transition: 0.3s ease;
+}
+
+.featured-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+.featured-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.featured-title {
+    color: #fff;
+    margin-top: 10px;
+}
+
+.featured-desc {
+    color: #e3e3e3;
+    font-size: 0.9rem;
+}
+
+.btn-glass-sm {
+    background: rgba(255,255,255,0.25);
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: blue;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-glass-sm:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* --------------------------------------------------
+   INFO CARDS (Animated)
+-------------------------------------------------- */
+.info-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    color: #99bdf3;
+    margin-bottom: 10px;
+}
+
+/* --------------------------------------------------
+   COOKIE CONSENT POPUP
+-------------------------------------------------- */
+#cookie-banner {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 550px;
+    background: rgba(7, 30, 65, 0.92);
+    color: #fff;
+    border-radius: 16px;
+    padding: 1.2rem 1.4rem;
+    z-index: 999999;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    backdrop-filter: blur(12px);
+    animation: fadeInUp 0.4s ease;
+}
+
+.cookie-text {
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+}
+
+.cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
     align-items: center;
 }
 
-.bottom-banner {
-    position: bottom;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background-color:#020618;
-    color: #fff;
-    padding: 10px;
-
+.cookie-btn {
+    padding: 6px 14px;
+    font-size: 0.9rem;
 }
 
-.form-group {
-    background-color:  silver
+.btn-outline {
+    background: transparent;
+    border: 1px solid #99bdf3;
+    color: #99bdf3;
+    border-radius: 8px;
+    padding: 6px 14px;
+    transition: 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.cookie-link {
+    color: #99bdf3;
+    text-decoration: underline;
+    font-size: 0.85rem;
+}
+
+#cookie-banner.hide {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    transition: all 0.3s ease;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translate(-50%, 20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+
+
+.legal-content p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: #e3e3e3;
+}
+
+.legal-links {
+    list-style: none;
+    padding-left: 0;
+}
+
+.legal-links li {
+    margin-bottom: 0.4rem;
+}
+
+.legal-links a {
+    color: #99bdf3;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+/* COOKIE PREFERENCES MODAL */
+.cookie-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(6px);
+    z-index: 999999;
+    justify-content: center;
+    align-items: center;
+}
+
+.cookie-modal-content {
+    background: rgba(7, 30, 65, 0.95);
+    padding: 2rem;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    color: #fff;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+}
+
+.cookie-option {
+    margin-bottom: 1rem;
+}
+
+.cookie-desc {
+    font-size: 0.85rem;
+    color: #ccc;
+}
+
+.cookie-modal-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
 }

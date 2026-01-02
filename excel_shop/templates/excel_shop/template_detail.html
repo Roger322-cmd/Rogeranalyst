@@ -1,0 +1,173 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-3" data-aos="fade-down">{{ item.title }}</h2>
+
+    <p class="text-center text-muted" data-aos="fade-up">
+        <span class="category-badge">
+            <i class="fa-solid fa-tag"></i> {{ item.category.name }}
+        </span>
+        <span class="price-badge ms-2">
+            ${{ item.price_usd }}
+        </span>
+    </p>
+
+    <div class="row g-4 mt-3 align-items-center">
+
+        <div class="col-md-6" data-aos="zoom-in">
+            <div class="gallery-card">
+                {% if item.preview_image %}
+                <img src="{{ item.preview_image.url }}"
+                     alt="{{ item.title }}"
+                     class="gallery-img"
+                     loading="lazy">
+                {% else %}
+                <img src="{% static 'images/service-banner3.png' %}"
+                     alt="{{ item.title }}"
+                     class="gallery-img"
+                     loading="lazy">
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-6" data-aos="fade-left">
+            <p class="lead">{{ item.full_description|default:item.short_description }}</p>
+
+            {% if item.promo_video_url %}
+            <div class="ratio ratio-16x9 mt-3">
+                <iframe src="{{ item.promo_video_url }}"
+                        title="How this template works"
+                        allowfullscreen
+                        loading="lazy"></iframe>
+            </div>
+            {% endif %}
+
+            <div class="mt-4">
+                <!-- PayPal button container -->
+                <h5>Pay with PayPal</h5>
+                <div id="paypal-button-container" class="mb-3"></div>
+
+                <p class="small text-muted">
+                    Or use manual payment:
+                </p>
+                <a href="{% url 'template-purchase-request' item.slug %}" class="btn-neo">
+                    <i class="fa-solid fa-file-pen"></i> Request to Buy (Manual Payment)
+                </a>
+
+                <a href="{% url 'template-list' %}" class="btn btn-secondary ms-2">
+                    Back to Templates
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Reviews section -->
+    <div class="mt-5" data-aos="fade-up">
+        <h4>Customer Reviews</h4>
+
+        {% if reviews %}
+            {% for r in reviews %}
+            <div class="comment mt-3">
+                <strong>{{ r.name }}</strong>
+                <span class="text-warning ms-2">
+                    {% for i in "12345"|slice:":r.rating" %}
+                        ★
+                    {% endfor %}
+                </span>
+                <p class="mb-1">{{ r.comment }}</p>
+                <small class="text-muted">{{ r.created_at|date:"M d, Y" }}</small>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted">No reviews yet. Be the first to share your experience.</p>
+        {% endif %}
+
+        <!-- Review form -->
+        <div class="mt-4">
+            <h5>Leave a Review</h5>
+            <form method="post" action="{% url 'template-review' item.slug %}">
+                {% csrf_token %}
+                <div class="mb-2">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Rating</label>
+                    <select name="rating" class="form-select" required>
+                        <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                        <option value="4">⭐⭐⭐⭐ (4)</option>
+                        <option value="3">⭐⭐⭐ (3)</option>
+                        <option value="2">⭐⭐ (2)</option>
+                        <option value="1">⭐ (1)</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label">Comment</label>
+                    <textarea name="comment" rows="3" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn-neo mt-2">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Review
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<!-- PayPal JS SDK -->
+<script src="https://www.paypal.com/sdk/js?client-id={{ PAYPAL_CLIENT_ID }}&currency=USD"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    if (window.paypal) {
+        paypal.Buttons({
+            style: {
+                color: 'gold',
+                shape: 'pill',
+                label: 'buynow'
+            },
+            createOrder: function(data, actions) {
+                return actions.order.create({
+                    purchase_units: [{
+                        amount: {
+                            value: '{{ item.price_usd }}'
+                        },
+                        description: '{{ item.title }}'
+                    }]
+                });
+            },
+            onApprove: function(data, actions) {
+                return actions.order.capture().then(function(details) {
+                    const formData = new FormData();
+                    formData.append("full_name", details.payer.name.given_name || "PayPal Buyer");
+                    formData.append("email", details.payer.email_address || "");
+                    formData.append("transaction_id", details.id);
+
+                    fetch("{% url 'template-paypal-complete' item.slug %}", {
+                        method: "POST",
+                        headers: {
+                            "X-CSRFToken": "{{ csrf_token }}",
+                        },
+                        body: formData
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.download_url) {
+                            alert("Payment successful! Your download link will also be sent to your email.");
+                            window.location.href = data.download_url;
+                        }
+                    });
+                });
+            },
+            onError: function(err) {
+                alert("Something went wrong with PayPal. Please try again or use manual payment.");
+            }
+        }).render('#paypal-button-container');
+    }
+});
+</script>
+
+{% endblock %}

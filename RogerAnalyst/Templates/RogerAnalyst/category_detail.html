@@ -7,9 +7,13 @@
             <div class="col-md-6 mb-3">
                 <div class="card">
                     <div class="card-body">
-                        <h5><a href="{% url 'service-detail' s.slug %}">{{ s.title }}</a></h5>
-                        <p class="mb-1">{{ s.description|truncatechars:140 }}</p>
-                        <div><strong>{{ s.currency }} {{ s.price }}</strong></div>
+                        <a href="{% url 'service-detail' s.slug %}">
+                            <div class="card-detail">
+                                <h5><!--- <a href="{% url 'service-detail' s.slug %}"> ---->{{ s.title }}</h5>
+                                <p class="mb-1">{{ s.description|truncatechars:140 }}</p>
+                                <div><strong>{{ s.currency }} {{ s.price }}</strong></div>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </div>

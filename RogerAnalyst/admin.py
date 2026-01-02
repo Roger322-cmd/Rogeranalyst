@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.core.mail import send_mail
 from .models import Post
-from .models import Category, Service, ServiceRequest, PortfolioCategory, PortfolioItem, PortfolioScreenshot
+from .models import Category, Service, ServiceRequest, PortfolioCategory, PortfolioItem, PortfolioScreenshot, LegalPage, DataAccessRequest, DataDeletionRequest
 from django.conf import settings
 
 admin.site.register(Post)
@@ -75,3 +75,26 @@ class PortfolioItemAdmin(admin.ModelAdmin):
     
     
     
+from django.contrib import admin
+
+
+@admin.register(LegalPage)
+class LegalPageAdmin(admin.ModelAdmin):
+    list_display = ("title", "legal_type", "is_active", "last_updated")
+    list_filter = ("legal_type", "is_active")
+    prepopulated_fields = {"slug": ("title",)}
+    search_fields = ("title", "content")
+
+
+
+
+
+@admin.register(DataAccessRequest)
+class DataAccessAdmin(admin.ModelAdmin):
+    list_display = ("name", "email", "verified", "date_requested")
+    search_fields = ("email",)
+
+@admin.register(DataDeletionRequest)
+class DataDeletionAdmin(admin.ModelAdmin):
+    list_display = ("name", "email", "verified", "date_requested")
+    search_fields = ("email",)

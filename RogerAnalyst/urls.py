@@ -1,10 +1,22 @@
 from django.urls import path
 from .views import PostListView, PostDetailView, PostCreateView, PostUpdateView, PostDeleteView, UserPostListView
 from . import views
+from django.views.generic import TemplateView
+
+
+from RogerAnalyst import views as core_views
 
 urlpatterns = [
     path('', PostListView.as_view(), name='RogerAnalyst-home'),
+    path("data-access/", core_views.data_access_request, name="data-access"),
+    path("verify-access/<uuid:code>/", core_views.verify_access_request, name="verify-access"),
+    path("delete-my-data/", core_views.delete_my_data, name="delete-my-data"), 
+    path("verify-delete/<uuid:code>/", core_views.verify_delete_request, name="verify-delete"), 
+    path("", core_views.home, name="RogerAnalyst-home"),
+    path("legal/<slug:slug>/", core_views.legal_page_view, name="legal-page"),
+    path(".well-known/security.txt", TemplateView.as_view(template_name="security.txt", content_type="text/plain"), name="security-txt"),
     path('user/<str:username>', UserPostListView.as_view(), name='user-posts'),
+    path("csp-report/", core_views.csp_report, name="csp-report"),
     path('post/<int:pk>/', PostDetailView.as_view(), name='post-detail'),
     path('post/new/', PostCreateView.as_view(), name='post-create'),
     path('post/<int:pk>/update', PostUpdateView.as_view(), name='post-update'),

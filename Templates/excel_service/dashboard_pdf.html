@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard PDF</title>
+    <style>
+        body { font-family: DejaVu Sans, sans-serif; font-size: 12px; }
+        h1, h2, h3 { margin-bottom: 0.2em; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 1em; }
+        th, td { border: 1px solid #333; padding: 4px; }
+    </style>
+</head>
+<body>
+    <h1>Data Dashboard</h1>
+    <h2>{{ dataset.name }}</h2>
+
+    <h3>Overview</h3>
+    <p>Total rows: {{ schema.row_count|default:"-" }}</p>
+
+    <h3>Columns</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Null</th>
+                <th>Non-null</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for col in schema.columns %}
+            <tr>
+                <td>{{ col.name }}</td>
+                <td>{{ col.type|default:col.dtype }}</td>
+                <td>{{ col.null }}</td>
+                <td>{{ col.non_null }}</td>
+                <td>
+                    {% if col.type == 'numeric' %}
+                        Min: {{ col.min }} | Max: {{ col.max }} | Mean: {{ col.mean }}
+                    {% elif col.type == 'date' %}
+                        Min: {{ col.min }} | Max: {{ col.max }}
+                    {% else %}
+                        Unique: {{ col.unique }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

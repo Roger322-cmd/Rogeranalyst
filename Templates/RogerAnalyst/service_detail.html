@@ -1,0 +1,36 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-7">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h3>{{ service.title }} — <span class="text-primary">{{ service.currency }} {{ service.price }}</span></h3>
+                    <p>{{ service.description }}</p>
+                    {% if service.estimated_days %}<p><small>Estimated delivery: {{ service.estimated_days }} days</small></p>{% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-body">
+                    {% if user.is_authenticated %}
+                        <h5>Request this service</h5>
+                        <form method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            {{ form|crispy }}
+                            <button class="btn btn-primary mt-2">Submit request</button>
+                        </form>
+                        {% else %}
+                            <h4>It seems like you haven't login, Login first to request this service.</h4>
+                            <a class="nav-item nav-link" href="{% url 'login' %}">Login</a>
+                            <h4>If you don't have account</h4>
+                            <a class="nav-item nav-link" href="{% url 'register' %}">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

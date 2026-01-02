@@ -1,6 +1,18 @@
 from django import forms
 from .models import Post
-from .models import ServiceRequest
+from .models import ServiceRequest, DataAccessRequest, DataDeletionRequest
+
+class DataAccessForm(forms.ModelForm):
+    class Meta:
+        model = DataAccessRequest
+        fields = ['name', 'email', 'reason']
+
+
+class DataDeletionForm(forms.ModelForm):
+    class Meta:
+        model = DataDeletionRequest
+        fields = ['name', 'email', 'reason']
+
 
 class PostForm(forms.ModelForm):
     class Meta:

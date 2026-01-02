@@ -1,0 +1,180 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Dashboard: {{ dataset.name }}</h2>
+
+    <div class="mb-3">
+        <a href="{% url 'excel_download_excel' dataset.pk %}" class="btn btn-success btn-sm">Download Cleaned Excel</a>
+        <a href="{% url 'excel_export_pdf' dataset.pk %}" class="btn btn-danger btn-sm">Download Dashboard PDF</a>
+        <a href="{% url 'excel_export_pptx' dataset.pk %}" class="btn btn-warning btn-sm">Download Dashboard PPTX</a>
+        <a href="{% url 'excel_upload' %}" class="btn btn-secondary btn-sm">Upload Another File</a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-bg-light mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Rows</h5>
+                    <p class="card-text fs-4">{{ schema.row_count|default:"-" }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card text-bg-light mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Columns</h5>
+                    <p class="card-text">
+                        {% for col in schema.columns %}
+                            <span class="badge bg-primary me-1">{{ col.name }}</span>
+                        {% endfor %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4>Charts</h4>
+    <p>Select a numeric column to plot distribution and a text column for top categories.</p>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label class="form-label">Numeric column</label>
+            <select id="numeric-column-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Text column</label>
+            <select id="text-column-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "text" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <canvas id="numericChart"></canvas>
+        </div>
+        <div class="col-md-6 mb-4">
+            <canvas id="textChart"></canvas>
+        </div>
+    </div>
+    <hr>
+
+    <h4>Advanced Charts</h4>
+    
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label class="form-label">Time-series column (date)</label>
+            <select id="timeseries-date-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "date" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+    
+        <div class="col-md-4">
+            <label class="form-label">Value column (numeric)</label>
+            <select id="timeseries-value-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <canvas id="timeseriesChart"></canvas>
+        </div>
+    </div>
+    
+    <hr>
+    
+    <h4>Multi-column Comparison</h4>
+    
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label class="form-label">Select numeric columns</label>
+            <select id="multi-numeric-select" class="form-select" multiple size="6">
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <small class="text-muted">Hold CTRL to select multiple</small>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <canvas id="multiNumericChart"></canvas>
+        </div>
+    </div>
+    
+    <hr>
+    
+    <h4>Scatter Plot (X vs Y)</h4>
+    
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label class="form-label">X-axis (numeric)</label>
+            <select id="scatter-x-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+    
+        <div class="col-md-4">
+            <label class="form-label">Y-axis (numeric)</label>
+            <select id="scatter-y-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <canvas id="scatterChart"></canvas>
+        </div>
+    </div>
+    
+</div>
+
+<script>
+    window.DATASET_ID = "{{ dataset.id }}";
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+<script src="{% static 'excel_service/js/dashboard.js' %}"></script>
+
+{% endblock %}

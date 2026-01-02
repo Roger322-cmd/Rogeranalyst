@@ -9,164 +9,322 @@ https://docs.djangoproject.com/en/5.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.1/ref/settings/
 """
-import os
-import dj_database_url
-from dotenv import load_dotenv
 
+import os
 from pathlib import Path
+from dotenv import load_dotenv
+import dj_database_url
+
 load_dotenv()
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
+# ---------------------------------------------------------
+# SECURITY
+# ---------------------------------------------------------
 SECRET_KEY = 'django-insecure-v3yru0c%@mrip^7nj0j7*vk(7df(6r+q#g&_l(d1u00bd8(28q'
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DEBUG", "True") == "True"
 
-#ALLOWED_HOSTS = []
-#DEBUG = os.environ.get('DEBUG', 'True')=="True"
+# ---------------------------------------------------------
+# HTTPS SECURITY HEADERS (Production Only)
+# ---------------------------------------------------------
+if not DEBUG:
+    # Force HTTPS
+    SECURE_SSL_REDIRECT = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', "Rogeranalyst.onrender.com"]
+    # Prevent cookies from being sent over HTTP
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
-# Application definition
+    # Prevent browser from guessing MIME types
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+
+    # Prevent clickjacking
+    X_FRAME_OPTIONS = "DENY"
+
+    # Enable browser XSS protection
+    SECURE_BROWSER_XSS_FILTER = True
+
+    # HSTS: Force browsers to use HTTPS for future requests
+    SECURE_HSTS_SECONDS = 31536000  # 1 year
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+
+    # Referrer policy
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+
+    # Permissions Policy (formerly Feature Policy)
+    PERMISSIONS_POLICY = {
+        "geolocation": "()",
+        "microphone": "()",
+        "camera": "()",
+        "fullscreen": "*",
+    }
+
+
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "Rogeranalyst.onrender.com",
+]
+
+# ---------------------------------------------------------
+# APPLICATIONS
+# ---------------------------------------------------------
+
 
 INSTALLED_APPS = [
-    'RogerAnalyst.apps.RogerAnalystConfig',
-    'users.apps.UsersConfig',
-    'crispy_forms',
-    'crispy_bootstrap5',
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'storages'
+    # Local apps
+    "RogerAnalyst.apps.RogerAnalystConfig",
+    "users.apps.UsersConfig",
+    "excel_service",
+    "excel_shop",
+
+    # Third-party
+    "rest_framework",
+    "crispy_forms",
+    "crispy_bootstrap5",
+    "storages",
+
+    # Auth (core only)
+    "django.contrib.sites",
+    "allauth",
+    "allauth.account",
+
+    # Django core
+    "corsheaders",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
 ]
 
+SITE_ID = 1
+
+# ---------------------------------------------------------
+# CONDITIONAL SOCIAL LOGIN (Production Only)
+# ---------------------------------------------------------
+if not DEBUG:
+    INSTALLED_APPS += [
+        "allauth.socialaccount",
+        "allauth.socialaccount.providers.google",
+        "allauth.socialaccount.providers.facebook",
+    ]
+
+# ---------------------------------------------------------
+# MIDDLEWARE
+# ---------------------------------------------------------
 MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
+    "django.middleware.security.SecurityMiddleware",
+    "RogerAnalyst.csp_middleware.ContentSecurityPolicyMiddleware",
+    "RogerAnalyst.middleware.PermissionsPolicyMiddleware",
+
+    "corsheaders.middleware.CorsMiddleware",   # <-- ADD THIS
     "whitenoise.middleware.WhiteNoiseMiddleware",
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+     "allauth.account.middleware.AccountMiddleware",
+
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = 'myportfolio.urls'
+# ---------------------------------------------------------
+# URLS / WSGI
+# ---------------------------------------------------------
+ROOT_URLCONF = "myportfolio.urls"
+WSGI_APPLICATION = "myportfolio.wsgi.application"
 
+# ---------------------------------------------------------
+# TEMPLATES
+# ---------------------------------------------------------
 TEMPLATES = [
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'Templates'],
-        'APP_DIRS': True,
-        'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "Templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.debug",
+                "django.template.context_processors.request",  # REQUIRED for allauth
+                "django.contrib.auth.context_processors.auth",
+                "django.contrib.messages.context_processors.messages",
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'myportfolio.wsgi.application'
-
-
-# Database
-# https://docs.djangoproject.com/en/5.1/ref/settings/#databases
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# ---------------------------------------------------------
+# DATABASES
+# ---------------------------------------------------------
+if DEBUG:
+    # Local development
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
     }
+else:
+    # Production (Render, AWS, etc.)
+    DATABASES = {
+        "default": dj_database_url.parse(os.environ.get("DATABASE_URL"))
+    }
+#log csp 
+LOGGING = {
+    "version": 1,
+    "handlers": {
+        "csp_file": {
+            "class": "logging.FileHandler",
+            "filename": BASE_DIR / "csp_violations.log",
+        },
+    },
+    "loggers": {
+        "csp": {
+            "handlers": ["csp_file"],
+            "level": "WARNING",
+        },
+    },
 }
-#if not DEBUG:
-    #DATABASES = {
-    #"default": dj_database_url.parse(os.environ.get("DATABASE_URL"))
-#}
-#else:
-    #DATABASES = {
-        #'default': {
-            #'ENGINE': 'django.db.backends.sqlite3',
-            #'NAME': BASE_DIR / 'db.sqlite3',
-        #}
-    #}
 
-# Password validation
-# https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
 
+
+
+# ---------------------------------------------------------
+# PASSWORD VALIDATION
+# ---------------------------------------------------------
 AUTH_PASSWORD_VALIDATORS = [
-    {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
-    },
-    {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
-    },
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+# ---------------------------------------------------------
+# INTERNATIONALIZATION
+# ---------------------------------------------------------
+LANGUAGE_CODE = "en-us"
+TIME_ZONE = "UTC"
+USE_I18N = True
+USE_TZ = True
+
+# ---------------------------------------------------------
+# STATIC & MEDIA
+# ---------------------------------------------------------
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
+# ---------------------------------------------------------
+# AWS S3 STORAGE (Production Only)
+# ---------------------------------------------------------
+if not DEBUG:
+    AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")
+    AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY")
+    AWS_STORAGE_BUCKET_NAME = os.environ.get("AWS_STORAGE_BUCKET_NAME")
+
+    AWS_S3_REGION_NAME = "eu-north-1"
+    AWS_S3_FILE_OVERWRITE = False
+    AWS_DEFAULT_ACL = None
+    AWS_S3_OBJECT_PARAMETERS = {"CacheControl": "max-age=86400"}
+
+    DEFAULT_FILE_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
+
+# ---------------------------------------------------------
+# AUTHENTICATION
+# ---------------------------------------------------------
+LOGIN_REDIRECT_URL = "RogerAnalyst-home"
+LOGIN_URL = "login"
+
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+    "allauth.account.auth_backends.AuthenticationBackend",
+]
+
+ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_EMAIL_VERIFICATION = "optional"
+
+# ---------------------------------------------------------
+# EMAIL SETTINGS
+# ---------------------------------------------------------
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD")
+
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+# ---------------------------------------------------------
+# PAYPAL
+# ---------------------------------------------------------
+PAYPAL_CLIENT_ID = os.environ.get("PAYPAL_CLIENT_ID")
+
+# ---------------------------------------------------------
+# CRISPY FORMS
+# ---------------------------------------------------------
+CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
+CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+# ---------------------------------------------------------
+# DEFAULT PRIMARY KEY
+# ---------------------------------------------------------
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# ---------------------------------------------------------
+# CORS & CSRF CONFIGURATION
+# ---------------------------------------------------------
+
+CORS_ALLOW_CREDENTIALS = True
+
+# Allow local dev + production domain
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+    "https://rogeranalyst.onrender.com",
+    "https://rogeranalyst.com"
+]
+
+# Allow AWS S3 bucket to serve media
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://.*\.amazonaws\.com$",
+]
+
+# CSRF trusted origins
+CSRF_TRUSTED_ORIGINS = [
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+    "https://rogeranalyst.onrender.com",
+    "https://rogeranalyst.com"
+]
+
+# Allow S3 signed URLs
+CORS_ALLOW_HEADERS = [
+    "accept",
+    "accept-encoding",
+    "authorization",
+    "content-type",
+    "origin",
+    "user-agent",
+    "x-csrftoken",
+    "x-requested-with",
+]
+
+CORS_EXPOSE_HEADERS = [
+    "Content-Type",
+    "X-CSRFToken",
 ]
 
 
-# Internationalization
-# https://docs.djangoproject.com/en/5.1/topics/i18n/
-
-LANGUAGE_CODE = 'en-us'
-
-TIME_ZONE = 'UTC'
-
-USE_I18N = True
-
-USE_TZ = True
-
-
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.1/howto/static-files/
-
-#STATIC_URL = 'static/'
-STATIC_URL = 'static/'
-STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
-
-MEDIA_ROOT = BASE_DIR/ 'media'
-MEDIA_URL = '/media/'
-# Default primary key field type
-# https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
-
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-#DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap5'
-CRISPY_TEMPLATE_PACK = 'bootstrap5'
-
-LOGIN_REDIRECT_URL = 'RogerAnalyst-home'
-LOGIN_URL = 'login'
-
-EMAIL_BACKEND = 'django.core.email.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-EMAIL_HOST_USER = os.environ.get('EMAIL_USER')
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_PASS')
-DEFAULT_FROM_EMAIL = ""
-
-AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
-AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME')
-AWS_S3_FILE_OVERWRITE = False
-AWS_DEFAULT_ACL = None
-
-
-DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+ACCOUNT_DEFAULT_HTTP_PROTOCOL = "https"
