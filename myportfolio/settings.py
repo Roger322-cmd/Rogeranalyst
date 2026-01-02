@@ -67,6 +67,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "Rogeranalyst.onrender.com",
+    "rogeranalyst.fly.dev",
 ]
 
 # ---------------------------------------------------------
@@ -306,7 +307,8 @@ CSRF_TRUSTED_ORIGINS = [
     "http://127.0.0.1:8000",
     "http://localhost:8000",
     "https://rogeranalyst.onrender.com",
-    "https://rogeranalyst.com"
+    "https://rogeranalyst.com",
+    "rogeranalyst.fly.dev"
 ]
 
 # Allow S3 signed URLs
