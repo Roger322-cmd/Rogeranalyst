@@ -1,0 +1,14 @@
+{% extends "Emails/base.html" %}
+{% block content %}
+  <h1 style="margin:0 0 10px;">Your download is ready 🔐</h1>
+  <p>Hi {{ full_name }},</p>
+  <p>Thanks for purchasing <b>{{ template_title }}</b>.</p>
+  <p class="muted">Use this secure link to download your file:</p>
+  <p>
+    <a class="btn" href="{{ download_url }}" style="display:inline-block;">
+      Download your template
+    </a>
+  </p>
+  <p class="muted" style="font-size:12px;">This link expires after a few hours for security.</p>
+{% endblock %}
+

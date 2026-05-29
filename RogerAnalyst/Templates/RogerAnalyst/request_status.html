@@ -1,0 +1,9 @@
+<h2>Service Request Status</h2>
+<p>Status: {{ service_request.status }}</p>
+
+{% if service_request.file_result %}
+    <p>Your file is ready:</p>
+    <a href="{{ service_request.file_result.url }}" download>Download Result</a>
+{% else %}
+    <p>Your file is not yet ready. Please check back later.</p>
+{% endif %}

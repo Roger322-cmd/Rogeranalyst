@@ -1,0 +1,59 @@
+/* Responsive chart sizing for the dashboard page */
+
+.chart-card-canvas {
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* Bigger, realistic default heights + mobile-first responsive scaling */
+#barChart,
+#barChartClustered,
+#textChart,
+#timeseriesChart,
+#multiNumericChart,
+#scatterChart,
+#pieChart {
+  height: 260px; /* mobile-first default */
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  #barChart,
+  #barChartClustered,
+  #textChart,
+  #timeseriesChart,
+  #multiNumericChart,
+  #scatterChart,
+  #pieChart {
+    height: 220px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  #barChart,
+  #barChartClustered,
+  #textChart,
+  #timeseriesChart,
+  #multiNumericChart,
+  #scatterChart,
+  #pieChart {
+    height: 360px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  #barChart,
+  #barChartClustered,
+  #textChart,
+  #timeseriesChart,
+  #multiNumericChart,
+  #scatterChart,
+  #pieChart {
+    height: 460px;
+  }
+}
+
+
+

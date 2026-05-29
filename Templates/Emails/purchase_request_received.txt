@@ -1,0 +1,12 @@
+Purchase request received 📩
+
+Hi {{ full_name }},
+
+Thank you for requesting the Excel template:
+{{ template_title }}
+
+Once payment is confirmed, we’ll send you a secure download link.
+
+Best regards,
+RogData Hub
+

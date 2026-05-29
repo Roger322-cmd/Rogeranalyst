@@ -1,0 +1,15 @@
+{% extends "Emails/base.html" %}
+{% block content %}
+  <h1 style="margin:0 0 10px;">Your service is paid & ready 🎉</h1>
+  <p>Hi {{ name }},</p>
+  <p>Your file is now available.</p>
+  <p class="muted">You can download it here:</p>
+  <p>
+    <a class="btn" href="{{ download_url }}" style="display:inline-block;">
+      Download your file
+    </a>
+  </p>
+  <p class="muted" style="font-size:12px;">If the link doesn’t work, copy/paste the URL into your browser.</p>
+  <p>Thank you for trusting RogData Hub.</p>
+{% endblock %}
+

@@ -1,0 +1,94 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Our Services</h2>
+
+    <img src="{% static 'images/service-banner1.png' %}"
+         alt="Our Services"
+         class="img-fluid rounded mb-4 d-block mx-auto"
+         style="max-width: 90%; height: auto;">
+
+    <div class="row g-4">
+
+        {% for category in categories %}
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+
+                <img src="{% static 'images/service-banner3.png' %}"
+                     alt="{{ category.name }}"
+                     class="card-img-top"
+                     style="height: 180px; object-fit: cover;">
+
+                <div class="card-body">
+
+                    <h4 class="card-title text-center mb-3">{{ category.name }}</h4>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped align-middle">
+
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Price</th>
+                                    <th>Estimated Time</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for s in category.services.all %}
+                                <tr>
+                                    <td>
+                                            <span class="category-icon"><i class="fa-solid fa-layer-group"></i></span>
+                                            {{ s.title }}
+                                    </td>
+
+                                    <td>
+                                            <span class="price-badge">{{ s.currency }} {{ s.price }}</span>
+</td>
+
+                                    <td>
+                                        {% if s.estimated_days %}
+                                            {{ s.estimated_days }} days
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <a href="{% url 'service-detail' s.slug %}"
+                                           class="btn btn-sm btn-warning">
+                                           Details
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">
+                                        No services in this category yet.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <a href="{% url 'service-category' category.slug %}"
+                           class="btn btn-outline-primary btn-sm">
+                           View Category
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

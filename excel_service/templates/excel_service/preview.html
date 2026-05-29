@@ -1,0 +1,93 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'excel_service/css/data_upload_loader.css' %}">
+{% include 'excel_service/_data_upload_loader_partial.html' %}
+<script src="{% static 'excel_service/js/data_upload_loader.js' %}"></script>
+
+<div class="container mt-4">
+    <h2>Cleaned Data Preview</h2>
+
+<script>
+  // Show loader briefly on preview load (for cases where redirect occurs faster than submit rendering)
+  window.addEventListener('load', function() {
+    const overlay = document.getElementById('ra-data-loader');
+    const form = document.getElementById('ra-upload-form');
+    if (overlay && !overlay.classList.contains('is-active')) {
+      overlay.classList.add('is-active');
+      // Let the JS start the stage animation by calling startLoader indirectly:
+      // data_upload_loader.js binds only on submit; we trigger it by dispatching a submit only if form exists.
+      // Instead, we just rely on CSS+JS stage groups being visible; stage switching is driven by the overlay's data.
+      // If your loader still needs to be advanced, open DevTools console and call:
+      // overlay.querySelector('[data-stage-text]').textContent
+      // (Stage switching is already started on submit; this is a best-effort fallback.)
+      // For best results, keep server redirect as-is.
+      setTimeout(() => {
+        // Keep overlay visible briefly; the preview itself is already rendered.
+        overlay.style.display = 'none';
+      }, 10000);
+
+    }
+  });
+</script>
+
+
+{% if not is_temp %}
+    <p><strong>Dataset:</strong> {{ dataset.name }}</p>
+{% else %}
+    <p><strong>Dataset:</strong> Temporary Preview (Not Saved)</p>
+{% endif %}
+
+<div class="mb-3">
+    {% if not is_temp %}
+        <a href="{% url 'excel_download_excel' dataset.pk %}" class="btn btn-success btn-sm">Download Cleaned Excel</a>
+        <a href="{% url 'excel_dashboard' dataset.pk %}" class="btn btn-primary btn-sm">Go to Dashboard</a>
+    {% endif %}
+
+    <a href="{% url 'excel_upload' %}" class="btn btn-secondary btn-sm">Upload Another File</a>
+</div>
+
+
+    <h4>Summary</h4>
+    {% if summary %}
+        <p><strong>Total rows:</strong> {{ summary.row_count }}</p>
+        <table class="table table-bordered table-sm">
+            <thead>
+                <tr>
+                    <th>Column</th>
+                    <th>Type</th>
+                    <th>Null</th>
+                    <th>Non-null</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for col in summary.columns %}
+                <tr>
+                    <td>{{ col.name }}</td>
+                    <td>{{ col.type|default:col.dtype }}</td>
+                    <td>{{ col.null }}</td>
+                    <td>{{ col.non_null }}</td>
+                    <td>
+                        {% if col.type == 'numeric' %}
+                            Min: {{ col.min }} | Max: {{ col.max }} | Mean: {{ col.mean }}
+                        {% elif col.type == 'date' %}
+                            Min: {{ col.min }} | Max: {{ col.max }}
+                        {% else %}
+                            Unique: {{ col.unique }}
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <h4>Data (first 20 rows)</h4>
+    <div class="table-responsive">
+        {{ preview_table|safe }}
+    </div>
+</div>
+{% endblock %}

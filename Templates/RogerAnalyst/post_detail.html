@@ -1,0 +1,60 @@
+{% extends "RogerAnalyst/base.html" %}
+{% block content %}
+
+    <article class="media content-section">
+        <img class="rounded-circle article-img" src="{{ object.author.profile.image.url }}" style="height: 25%; max-height: 25%; min-width: 25%; max-width: 25%;>
+        <div class="media-body">
+            <div class="article-metadata">
+                <a class="mr-2" href="{% url 'user-posts' object.author.username %}">{{ object.author }}</a>
+                <small class="text-muted">{{ object.date_posted|date:"F d, Y" }}</small>
+                {% if object.author == user %}
+                    <div>
+                        <a class="btn btn-secondary btn-sm mt-1 mb-1" href="{% url 'post-update' object.id %}">Update this post</a>
+                        <a class="btn btn-danger btn-sm mt-1 mb-1" href="{% url 'post-delete' object.id %}">Delete</a>
+                    </div>
+                {% endif%}
+            </div>
+            <h2 class="article-title">{{ object.title }}</h2>
+            <p class="article-content">{{ object.content }}</p>
+            {% if object.image %}
+                        <img src="{{ object.image.url }}" class="img-fluid rounded mt-2" alt="Post image" style="height: 50%; max-height: 50%; min-width: 50%; max-width: 50%;">
+                    {% endif %}
+                    {% if object.video %}
+                        <video control width="100%" class="mt-2">
+                            <source src="{{ object.video.url }}" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    {% endif %}
+                    {% if object.document %}
+                        <a href="{{ object.document.url }}" class="btn btn-outline-primary btn-sm mt-2">Download document</a>
+                    {% endif %}
+        </div>
+        
+        <!-- Comments -->
+        <div class="comment">
+            <div id="Comments">
+                {% for comment in post.comments.all|slice:":3" %}
+                    <p><strong>{{ comment.author.username }}</strong>: {{ comment.text }}</p>
+                {% endfor %}
+            </div>
+            <button id="show-more-btn">Show more comments</button>
+            <div id="more-comments" style="display:none;">
+                {% for comment in post.comments.all|slice:"3:" %}
+                    <p><strong>{{ comment.author }}</strong>: {{ comment.text }}</p>
+                {% endfor %}
+            </div>
+        
+        
+            {% if user.is_authenticated %}
+                <form method="post" action="{% url 'add_comment' post.id %}">
+                    {% csrf_token %}
+                    <textarea name="text"></textarea>
+                    <button type="submit">Add Comment</button>
+                </form>
+                {% else %}
+                <p>You must <a href="{% url 'login' %}">log in</a> to comment.</p>
+            {% endif %}
+            </div>
+    </article>
+
+{% endblock content %}

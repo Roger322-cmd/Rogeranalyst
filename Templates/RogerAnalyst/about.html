@@ -1,0 +1,110 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+{% block content %}
+    <html lang="en">
+        <head> 
+            <!-- SEO Meta Tags -->
+            <title>About RogerAnalyst | Data Solutions for Africa</title>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="description" content="Learn the story behind RogerAnalyst Hub — a data-driven platform founded to empower Kenyan communities and other parts of the world through Excel-based solutions, dashboards, and automation tools.">
+            <meta name="keywords" content="RogerAnalyst, data analysis Kenya, Excel dashboards, inventory trackers, automation tools, SME solutions, data science community">
+            <meta name="author" content="Rodger">
+        
+            <!-- Open Graph Meta Tags -->
+            <meta property="og:title" content="About RogerAnalyst | Empowering Africa Through Data">
+            <meta property="og:description" content="Discover how RogerAnalyst is helping people solve real problems using data. Founded by Rodger to support SMEs, students, and data enthusiasts across Kenya and other parts of the world.">
+            <meta property="og:type" content="website">
+            <meta property="og:url" content="https://RogerAnalyst/about"> <!-- Replace with your actual domain -->
+            <meta property="og:image" content="https://RogerAnalyst/static/images/logo1.png"> <!-- Replace with a real image -->
+            <meta property="og:site_name" content="RogerAnalyst">
+        
+            <!-- Twitter Card Tags -->
+            <meta name="twitter:card" content="summary_large_image">
+            <meta name="twitter:title" content="About RogerAnalyst | Empowering Africa Through Data">
+            <meta name="twitter:description" content="Discover how RogerAnalyst  is helping people solve real problems using data. Founded by Rodger to support SMEs, students, and data enthusiasts across Kenya and other parts of the world.">
+            <meta name="twitter:image" content="https://RogerAnalyst/static/images/logo1.png"> <!-- Replace with a real image -->
+        
+            <!-- Bootstrap CSS -->
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        </head>
+        <body>
+        
+            <!-- Hero Section -->
+            <section class="bg-dark text-white text-center py-5">
+                <div class="container">
+                    <h1 class="display-4">About RogerAnalyst</h1>
+                    <p class="lead">Empowering Africa through data-driven solutions</p>
+                </div>
+            </section>
+        
+            <!-- Story Section -->
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="mb-4"></h2>
+                    <div class="ourstory-post">
+                            <img src="{% static 'images/logo1.png' %}" style="height: 7rem; max-height: 7rem; min-width: 10rem; max-width: 10rem; margin-left: 40%;"
+                                alt="Our logo"
+                                class="logo1-img">
+                            <h2 class="Our-Story">My story</h2>
+                        <p class="our-story">
+                            <p>RogerAnalyst was born from a simple but powerful idea: that data, when understood and applied well, can solve real problems in our communities. Founded by Rodger, a passionate data analyst from North-Western Kenya, the company began as a personal mission to help local businesses, students, and changemakers harness the power of data — especially through Excel and practical analysis tools.</p>
+                        </p>
+                    </div>
+                    
+                </div>
+            </section>
+        
+            <!-- Founder Section -->
+            <section class="bg-light py-5">
+                <div class="container">
+                    <h2 class="mb-4">Meet Rodger</h2>
+                    <div class="founder-post">
+                        <img src="{% static 'images/founder.jpg' %}" style="height: 70%; max-height: 70%; min-width: 100%; max-width: 100%;"
+                            alt="Our founder"
+                            class="founder-img">
+                        <h2 class="Our-founder"></h2>
+                        <p class="our-founder">
+                            <p>Rodger is a  data enthusiast with deep roots in Kakuma and Kakuma refugee camp. Driven by curiosity and a desire to uplift his community, he built RogerAnalyst to make data analysis accessible, practical, and empowering. His journey began with Excel sheets and late-night learning — and evolved into a full-fledged platform offering tools, services, and inspiration for others who share his passion.</p>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        
+            <!-- Mission Section -->
+            <section class="py-5">
+                <div class="container">
+                    <h2 class="mb-4">Why This Exist</h2>
+                    <ul>
+                        <li>Help individuals and businesses make smarter decisions using data.</li>
+                        <li>Provide affordable, customized tools for local challenges.</li>
+                        <li>Create a space where data lovers can connect, learn, and grow together.</li>
+                        <li>Inspire a new generation of analysts, entrepreneurs, and problem-solvers in Kenya and beyond.</li>
+                    </ul>
+                </div>
+            </section>
+        
+            <!-- Benefits Section -->
+            <section class="bg-light py-5">
+                <div class="container">
+                    <h2 class="mb-4">My Impact</h2>
+                    <p>RogerAnalyst isn’t just a website — it’s a movement. I am helping small businesses track their operations more efficiently, students and professionals build real skills through hands-on tools, and communities make informed decisions based on real insights.</p>
+                </div>
+            </section>
+            
+                <!-- Call to Action -->
+                <section class="text-center py-5">
+                    <div class="container">
+                        <h2 class="mb-4">Join me</h2>
+                            <p>Explore my portfolio, request a service, share your ideas, and be part of a data-powered future.</p>
+                            <a href="/portfolio" class="btn btn-primary">View Portfolio</a>
+                    </div>
+                </section>
+                
+            <!-- Bootstrap JS -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        </body>
+        </html>
+        
+{% endblock content %}
+

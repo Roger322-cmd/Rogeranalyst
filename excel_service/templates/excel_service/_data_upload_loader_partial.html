@@ -1,0 +1,278 @@
+{% load static %}
+
+<!-- Premium AI-style Loader Overlay (upload & preview pages) -->
+<div id="ra-data-loader" class="ra-loader-overlay" aria-hidden="false">
+  <div class="ra-loader-panel">
+    <div class="ra-loader-content">
+      <div class="ra-loader-title">
+        <div>
+          <div class="ra-loader-kicker">RogerAnalyst • DATA PREPARATION</div>
+          <div class="ra-loader-stage" data-stage-text>DATA CLEANING</div>
+        </div>
+
+        <div class="ra-loader-steps" aria-label="Loading steps">
+          <span class="ra-step-dot is-active"></span>
+          <span class="ra-step-dot"></span>
+          <span class="ra-step-dot"></span>
+          <span class="ra-step-dot"></span>
+          <span class="ra-step-dot"></span>
+        </div>
+      </div>
+
+      <div class="ra-hero">
+        <div class="ra-loader-pseudo-charts" aria-hidden="true">
+          <div class="ra-chart-card c1">
+            <!-- 3D glowing “data processing” icon -->
+            <div class="ra-proc-icon" aria-hidden="true">
+              <div class="ra-proc-core"></div>
+              <div class="ra-proc-ring" ></div>
+              <div class="ra-proc-ticks">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ra-chart-card c2">
+            <div class="ra-mini-bars">
+              <span style="animation-delay:0.1s; height:30px;"></span>
+              <span style="animation-delay:0.28s; height:58px;"></span>
+              <span style="animation-delay:0.46s; height:42px;"></span>
+              <span style="animation-delay:0.64s; height:72px;"></span>
+              <span style="animation-delay:0.82s; height:50px;"></span>
+            </div>
+          </div>
+          <div class="ra-chart-card c3">
+            <!-- glowing line charts background -->
+            <div class="ra-line-chart" aria-hidden="true">
+              <div class="ra-line-grid"></div>
+              <svg viewBox="0 0 220 120" preserveAspectRatio="none" class="ra-line-svg" aria-hidden="true">
+                <path class="ra-line ra-line-1" d="M10 92 C 35 80, 55 60, 80 64 S 130 82, 155 52 S 190 24, 210 30" />
+                <path class="ra-line ra-line-2" d="M10 102 C 40 96, 58 72, 86 74 S 130 96, 160 70 S 190 42, 210 44" />
+                <circle class="ra-dot d1" cx="80" cy="64" r="4.2" />
+                <circle class="ra-dot d2" cx="155" cy="52" r="3.6" />
+                <circle class="ra-dot d3" cx="210" cy="30" r="3.2" />
+              </svg>
+            </div>
+          </div>
+
+        </div>
+        <svg class="ra-center-svg" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+          <defs>
+            <linearGradient id="raRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#4da3ff" stop-opacity="0.85" />
+              <stop offset="0.55" stop-color="#39f5ff" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#7b5cff" stop-opacity="0.7" />
+            </linearGradient>
+            <radialGradient id="raGlow" cx="50%" cy="40%" r="65%">
+              <stop offset="0" stop-color="#39f5ff" stop-opacity="0.25" />
+              <stop offset="0.6" stop-color="#4da3ff" stop-opacity="0.10" />
+              <stop offset="1" stop-color="#000" stop-opacity="0" />
+            </radialGradient>
+            <filter id="raSoftGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background high-tech grid -->
+          <g opacity="0.55">
+            {% for y in "123456"|make_list %}{% endfor %}
+            <path d="M70 120 H830" stroke="rgba(77,163,255,0.12)" stroke-width="1" />
+            <path d="M70 170 H830" stroke="rgba(77,163,255,0.10)" stroke-width="1" />
+            <path d="M70 220 H830" stroke="rgba(77,163,255,0.10)" stroke-width="1" />
+            <path d="M70 270 H830" stroke="rgba(77,163,255,0.10)" stroke-width="1" />
+            <path d="M70 320 H830" stroke="rgba(77,163,255,0.10)" stroke-width="1" />
+            <path d="M70 370 H830" stroke="rgba(77,163,255,0.10)" stroke-width="1" />
+            {% for x in "123456789"|make_list %}{% endfor %}
+            <path d="M160 90 V430" stroke="rgba(57,245,255,0.08)" stroke-width="1" />
+            <path d="M240 90 V430" stroke="rgba(57,245,255,0.06)" stroke-width="1" />
+            <path d="M320 90 V430" stroke="rgba(57,245,255,0.06)" stroke-width="1" />
+            <path d="M400 90 V430" stroke="rgba(57,245,255,0.06)" stroke-width="1" />
+            <path d="M480 90 V430" stroke="rgba(57,245,255,0.06)" stroke-width="1" />
+            <path d="M560 90 V430" stroke="rgba(57,245,255,0.06)" stroke-width="1" />
+            <path d="M640 90 V430" stroke="rgba(57,245,255,0.06)" stroke-width="1" />
+            <path d="M720 90 V430" stroke="rgba(57,245,255,0.06)" stroke-width="1" />
+          </g>
+
+          <!-- Pulsing energy ring at center -->
+          <g filter="url(#raSoftGlow)">
+            <circle cx="450" cy="260" r="140" fill="url(#raGlow)" opacity="0.95" class="ra-center-pulse" />
+            <circle cx="450" cy="260" r="140" fill="none" stroke="url(#raRing)" stroke-width="2.5" class="ra-ring" />
+            <circle cx="450" cy="260" r="105" fill="none" stroke="rgba(57,245,255,0.35)" stroke-width="1" class="ra-ring2" />
+          </g>
+
+          <!-- Central label -->
+          <g>
+            <text x="450" y="252" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="28" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" letter-spacing="2">DATA</text>
+            <text x="450" y="290" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-size="26" font-weight="800" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" letter-spacing="1.5">PREPARATION</text>
+          </g>
+
+          <!-- Radiating connectors -->
+          <g class="ra-connectors">
+            <path d="M450 260 L 280 130" class="ra-line l1" />
+            <path d="M450 260 L 620 150" class="ra-line l2" />
+            <path d="M450 260 L 720 275" class="ra-line l3" />
+            <path d="M450 260 L 600 370" class="ra-line l4" />
+            <path d="M450 260 L 280 365" class="ra-line l5" />
+          </g>
+
+          <!-- Stage nodes -->
+          <g class="ra-nodes">
+            <!-- 1 Cleaning -->
+            <g class="ra-stage-node is-active" data-stage="cleaning" transform="translate(280 130)">
+              <circle r="26" fill="rgba(77,163,255,0.10)" stroke="rgba(57,245,255,0.65)" stroke-width="2" />
+              <circle r="8" fill="#39f5ff" opacity="0.95" />
+            </g>
+            <!-- 2 Loading -->
+            <g class="ra-stage-node" data-stage="loading" transform="translate(620 150)">
+              <circle r="26" fill="rgba(77,163,255,0.10)" stroke="rgba(77,163,255,0.65)" stroke-width="2" />
+              <circle r="8" fill="#4da3ff" opacity="0.95" />
+            </g>
+            <!-- 3 Profiling -->
+            <g class="ra-stage-node" data-stage="profiling" transform="translate(720 275)">
+              <circle r="26" fill="rgba(77,163,255,0.10)" stroke="rgba(123,92,255,0.65)" stroke-width="2" />
+              <circle r="8" fill="#7b5cff" opacity="0.95" />
+            </g>
+            <!-- 4 Calculations -->
+            <g class="ra-stage-node" data-stage="calculations" transform="translate(600 370)">
+              <circle r="26" fill="rgba(77,163,255,0.10)" stroke="rgba(57,245,255,0.65)" stroke-width="2" />
+              <circle r="8" fill="#39f5ff" opacity="0.95" />
+            </g>
+            <!-- 5 Charts -->
+            <g class="ra-stage-node" data-stage="charts" transform="translate(280 365)">
+              <circle r="26" fill="rgba(77,163,255,0.10)" stroke="rgba(77,163,255,0.65)" stroke-width="2" />
+              <circle r="8" fill="#4da3ff" opacity="0.95" />
+            </g>
+          </g>
+
+          <!-- Stage scene overlays (animate per step via JS turning on .is-active) -->
+          <g class="ra-scene" data-scene="cleaning">
+            <!-- Robotic arm sweeps across binary bars -->
+            <g class="scene-arm">
+              <rect x="-130" y="250" width="18" height="46" rx="8" fill="rgba(57,245,255,0.2)" stroke="rgba(57,245,255,0.55)" />
+              <path d="M-120 275 C -40 245, 60 205, 140 170" stroke="rgba(77,163,255,0.9)" stroke-width="6" stroke-linecap="round" fill="none" />
+              <path d="M140 170 L 190 145" stroke="rgba(57,245,255,0.9)" stroke-width="4" stroke-linecap="round" fill="none" />
+            </g>
+            <g class="scene-binary">
+              {% comment %} Simple binary bars to imply messy data. JS/CSS blur+dissolve them with time. {% endcomment %}
+              <rect x="70" y="95" width="10" height="60" rx="5" class="bin" />
+              <rect x="90" y="120" width="10" height="35" rx="5" class="bin" />
+              <rect x="110" y="85" width="10" height="70" rx="5" class="bin" />
+              <rect x="130" y="110" width="10" height="45" rx="5" class="bin" />
+              <rect x="150" y="95" width="10" height="60" rx="5" class="bin" />
+              <rect x="170" y="125" width="10" height="30" rx="5" class="bin" />
+              <rect x="190" y="100" width="10" height="55" rx="5" class="bin" />
+              <rect x="210" y="115" width="10" height="40" rx="5" class="bin" />
+              <rect x="230" y="90" width="10" height="65" rx="5" class="bin" />
+              <rect x="250" y="120" width="10" height="35" rx="5" class="bin" />
+            </g>
+          </g>
+
+          <g class="ra-scene" data-scene="loading">
+            <!-- Funnel + bars -->
+            <path d="M410 60 L 520 60 L 610 250 L 520 250 Z" fill="rgba(77,163,255,0.07)" stroke="rgba(77,163,255,0.55)" stroke-width="2" />
+            <g class="flow-bars">
+              <rect x="470" y="90" width="12" height="70" rx="6" />
+              <rect x="492" y="75" width="10" height="90" rx="6" opacity="0.8" />
+              <rect x="515" y="96" width="14" height="64" rx="6" />
+              <rect x="540" y="82" width="12" height="78" rx="6" opacity="0.9" />
+            </g>
+            <rect x="455" y="260" width="90" height="120" rx="20" fill="rgba(57,245,255,0.05)" stroke="rgba(57,245,255,0.35)" />
+            <rect x="462" y="285" width="76" height="70" rx="16" class="funnel-fill" />
+          </g>
+
+          <g class="ra-scene" data-scene="profiling">
+            <!-- Magnifying glass + grid -->
+            <rect x="320" y="160" width="320" height="220" rx="18" fill="rgba(77,163,255,0.04)" stroke="rgba(77,163,255,0.22)" />
+            <g class="profile-grid">
+              <rect x="350" y="190" width="50" height="36" rx="8" class="cell" />
+              <rect x="405" y="190" width="50" height="36" rx="8" class="cell" />
+              <rect x="460" y="190" width="50" height="36" rx="8" class="cell" />
+              <rect x="515" y="190" width="50" height="36" rx="8" class="cell" />
+              <rect x="570" y="190" width="50" height="36" rx="8" class="cell" />
+
+              <rect x="350" y="230" width="50" height="36" rx="8" class="cell" />
+              <rect x="405" y="230" width="50" height="36" rx="8" class="cell" />
+              <rect x="460" y="230" width="50" height="36" rx="8" class="cell" />
+              <rect x="515" y="230" width="50" height="36" rx="8" class="cell" />
+              <rect x="570" y="230" width="50" height="36" rx="8" class="cell" />
+
+              <rect x="350" y="270" width="50" height="36" rx="8" class="cell" />
+              <rect x="405" y="270" width="50" height="36" rx="8" class="cell" />
+              <rect x="460" y="270" width="50" height="36" rx="8" class="cell" />
+              <rect x="515" y="270" width="50" height="36" rx="8" class="cell" />
+              <rect x="570" y="270" width="50" height="36" rx="8" class="cell" />
+            </g>
+
+            <g class="lens" transform="translate(420 300)">
+              <circle r="52" fill="rgba(77,163,255,0.04)" stroke="rgba(57,245,255,0.65)" stroke-width="3" />
+              <circle r="24" fill="rgba(57,245,255,0.10)" stroke="rgba(57,245,255,0.55)" stroke-width="2" />
+              <path d="M55 55 L 95 95" stroke="rgba(57,245,255,0.75)" stroke-width="10" stroke-linecap="round" />
+              <path d="M55 55 L 84 84" stroke="rgba(77,163,255,0.55)" stroke-width="6" stroke-linecap="round" />
+            </g>
+
+            <g class="scan">
+              <path d="M340 215 H 650" stroke="rgba(57,245,255,0.6)" stroke-width="3" stroke-linecap="round" />
+              <circle cx="370" cy="215" r="7" fill="rgba(57,245,255,0.25)" stroke="rgba(57,245,255,0.7)" stroke-width="2" />
+            </g>
+          </g>
+
+          <g class="ra-scene" data-scene="calculations">
+            <!-- Gears + falling numbers -->
+            <g class="calc-gears">
+              <g class="gear gear-a" transform="translate(380 250)">
+                <circle r="55" fill="rgba(77,163,255,0.05)" stroke="rgba(77,163,255,0.65)" stroke-width="3" />
+                <circle r="22" fill="rgba(57,245,255,0.10)" stroke="rgba(57,245,255,0.55)" stroke-width="2" />
+              </g>
+              <g class="gear gear-b" transform="translate(520 250)">
+                <circle r="45" fill="rgba(123,92,255,0.05)" stroke="rgba(123,92,255,0.65)" stroke-width="3" />
+                <circle r="18" fill="rgba(77,163,255,0.10)" stroke="rgba(77,163,255,0.55)" stroke-width="2" />
+              </g>
+            </g>
+            <g class="calc-falls">
+              <text x="440" y="170" fill="rgba(57,245,255,0.95)" font-size="32" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" class="fall">1</text>
+              <text x="490" y="180" fill="rgba(77,163,255,0.95)" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" class="fall">2</text>
+              <text x="520" y="190" fill="rgba(123,92,255,0.95)" font-size="26" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace" class="fall">3</text>
+            </g>
+          </g>
+
+          <g class="ra-scene" data-scene="charts">
+            <!-- Dynamic bar + pie -->
+            <g transform="translate(250 140)" class="chart-zone">
+              <rect x="0" y="0" width="420" height="260" rx="18" fill="rgba(77,163,255,0.03)" stroke="rgba(77,163,255,0.20)" />
+              <!-- bars -->
+              <g class="chart-bars">
+                <rect x="70" y="160" width="26" height="70" rx="10" />
+                <rect x="110" y="120" width="26" height="110" rx="10" />
+                <rect x="150" y="140" width="26" height="90" rx="10" />
+                <rect x="190" y="90" width="26" height="140" rx="10" />
+                <rect x="230" y="130" width="26" height="100" rx="10" />
+              </g>
+              <!-- pie -->
+              <g transform="translate(315 120)" class="pie">
+                <circle r="70" fill="rgba(77,163,255,0.04)" stroke="rgba(77,163,255,0.20)" stroke-width="2" />
+                <path d="M0 0 L70 0 A70 70 0 0 1 0 -70 Z" class="pie-slice s1" />
+                <path d="M0 0 L0 -70 A70 70 0 0 1 -70 0 Z" class="pie-slice s2" />
+                <path d="M0 0 L-70 0 A70 70 0 0 1 0 70 Z" class="pie-slice s3" />
+                <path d="M0 0 L0 70 A70 70 0 0 1 70 0 Z" class="pie-slice s4" />
+                <circle r="24" fill="rgba(2,6,20,0.55)" stroke="rgba(57,245,255,0.35)" stroke-width="2" />
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <div class="ra-loading-text">Loading…</div>
+      </div>
+
+      <div class="ra-loader-footer">Secure • Optimized • Responsive</div>
+    </div>
+
+    <!-- Ambient particles layer -->
+    <div class="ra-loader-particles" aria-hidden="true"></div>
+  </div>
+</div>
+

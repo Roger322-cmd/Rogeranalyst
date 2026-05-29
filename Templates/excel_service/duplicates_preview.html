@@ -1,0 +1,34 @@
+{% extends "RogerAnalyst/base.html" %}
+{% block content %}
+
+<h3>Duplicate Rows Found</h3>
+<p>{{ duplicate_count }} duplicate rows detected.</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            {% for col in duplicates.columns %}
+                <th>{{ col }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in duplicates.itertuples %}
+            <tr>
+                {% for value in row[1:] %}
+                    <td>{{ value }}</td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="confirm_remove_duplicates" value="yes">
+    <button class="btn btn-danger">Remove duplicates and continue</button>
+</form>
+
+<a href="{% url 'excel_upload' %}" class="btn btn-secondary mt-3">Cancel</a>
+
+{% endblock %}

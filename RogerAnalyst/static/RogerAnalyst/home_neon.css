@@ -1,0 +1,58 @@
+/* Home hero neon dashboard background */
+
+.ra-home-neon {
+  position: relative;
+  overflow: hidden;
+}
+
+.ra-home-neon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(900px 420px at 50% 10%, rgba(155,92,255,0.20), transparent 60%),
+    radial-gradient(700px 320px at 20% 60%, rgba(57,245,255,0.12), transparent 65%),
+    radial-gradient(600px 260px at 85% 75%, rgba(255,90,150,0.10), transparent 70%),
+    linear-gradient(180deg, rgba(2,6,20,0.75), rgba(2,6,20,0.90));
+  z-index: 0;
+}
+
+.ra-home-neon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(to right, rgba(77,163,255,0.10) 0 1px, transparent 1px 52px),
+    repeating-linear-gradient(to bottom, rgba(57,245,255,0.08) 0 1px, transparent 1px 42px);
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ra-home-neon .ra-home-neon-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ra-home-neon .hero-content,
+.ra-home-neon .hero-title,
+.ra-home-neon .hero-subtitle,
+.ra-home-neon .hero-btn {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scene sync: faint flicker for electric outlines */
+.ra-home-neon .ra-neon-trace {
+  filter: drop-shadow(0 0 10px rgba(57,245,255,0.45)) drop-shadow(0 0 26px rgba(155,92,255,0.18));
+  opacity: 0.95;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ra-home-neon .ra-home-neon-canvas {
+    display: none;
+  }
+}
+

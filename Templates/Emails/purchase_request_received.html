@@ -1,0 +1,16 @@
+{% extends "Emails/base.html" %}
+{% block content %}
+  <h1 style="margin:0 0 10px;">Purchase request received 📩</h1>
+  <p>Hi {{ full_name }},</p>
+  <p>Thank you for requesting the Excel template:</p>
+  <p><b>{{ template_title }}</b></p>
+
+  <p class="muted">Once payment is confirmed, we’ll send you a secure download link.</p>
+
+  {% if payment_method %}
+    <p><span class="muted">Payment method:</span> <b>{{ payment_method }}</b></p>
+  {% endif %}
+
+  <p>If you have any questions, reply to this email.</p>
+{% endblock %}
+

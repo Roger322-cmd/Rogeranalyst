@@ -1,0 +1,7 @@
+RogData Hub <{{ from_email|default:"Rogeranalyst" }}>
+{{ year|default:now|date:"Y" }}
+
+{% block content %}{% endblock %}
+
+If you didn’t request this, you can ignore this email.
+

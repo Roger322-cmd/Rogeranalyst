@@ -1,0 +1,6 @@
+Contact: mtangerodger@gmail.com
+Encryption: https://keys.openpgp.org/ (optional)
+Acknowledgments: https://rogeranalyst.onrender.com/security/hall-of-fame
+Preferred-Languages: en
+Canonical: https://rogeranalyst.onrender.com/.well-known/security.txt
+Policy: https://rogeranalyst.onrender.com/legal/security-policy

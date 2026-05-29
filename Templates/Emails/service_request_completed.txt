@@ -1,0 +1,13 @@
+Your service is ready 🎉
+
+Hi {{ name }},
+
+Your file is now available.
+
+Download it here:
+{{ download_url }}
+
+If the link doesn’t work, copy/paste the URL into your browser.
+
+Thank you for trusting RogData Hub.
+

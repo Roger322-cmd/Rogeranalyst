@@ -1,0 +1,14 @@
+Your download is ready 🔐
+
+Hi {{ full_name }},
+
+Thanks for purchasing {{ template_title }}.
+
+Use this secure link to download your file:
+{{ download_url }}
+
+This link expires after a few hours for security.
+
+Best regards,
+RogData Hub
+

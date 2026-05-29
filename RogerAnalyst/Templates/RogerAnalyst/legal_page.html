@@ -1,0 +1,23 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4" data-aos="fade-up">
+    <h1 class="mb-3">{{ page.title }}</h1>
+    <p class="text-muted mb-4">Last updated: {{ page.last_updated|date:"F d, Y" }}</p>
+
+    <div class="content-section text-start legal-content">
+        {{ page.content|linebreaks }}
+    </div>
+    <hr class="mt-4">
+
+        <h4>Related Legal Pages</h4>
+        <ul class="legal-links">
+                <li><a href="{% url 'legal-page' 'privacy-policy' %}">Privacy Policy</a></li>
+                <li><a href="{% url 'legal-page' 'cookies-policy' %}">Cookies Policy</a></li>
+                <li><a href="{% url 'legal-page' 'terms-and-conditions' %}">Terms & Conditions</a></li>
+                <li><a href="{% url 'legal-page' 'data-protection' %}">Data Protection / GDPR</a></li>
+        </ul>
+
+</div>
+{% endblock %}

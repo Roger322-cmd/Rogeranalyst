@@ -1,0 +1,270 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+
+{% block extra_head %}
+<!-- SEO: Organization + Website -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "RogerAnalyst",
+  "url": "{{ request.build_absolute_uri }}",
+  "logo": "{{ request.build_absolute_uri }}static/images/logo1.png",
+  "sameAs": [
+    "https://www.linkedin.com/in/rodger-mtange-396017374/",
+    "https://www.youtube.com/@RodgerMtange"
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "RogerAnalyst",
+  "url": "{{ request.build_absolute_uri }}",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "{{ request.build_absolute_uri }}?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<!-- SEO: Featured Templates Product Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Featured Excel Templates",
+  "itemListElement": [
+    {% for t in featured_templates %}
+    {
+      "@type": "Product",
+      "name": "{{ t.title|escapejs }}",
+      "image": "{{ request.build_absolute_uri }}{{ t.preview_image.url }}",
+      "description": "{{ t.short_description|escapejs }}",
+      "sku": "{{ t.slug }}",
+      "brand": "RogerAnalyst",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "USD",
+        "price": "{{ t.price_usd }}",
+        "availability": "https://schema.org/InStock"
+      }
+    }{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================= -->
+<!-- HERO BANNER -->
+<!-- ========================= -->
+<link rel="stylesheet" href="{% static 'RogerAnalyst/home_neon.css' %}">
+
+<div class="hero-banner ra-home-neon" data-aos="fade-up">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'RogerAnalyst/home_hero_icons.css' %}">
+    <script src="{% static 'RogerAnalyst/js/home_neon.js' %}"></script>
+
+    <div class="ra-hero-processing" aria-hidden="true">
+        <div class="c1 ra-chart-card">
+            <div class="ra-proc-icon">
+                <div class="ra-proc-core"></div>
+                <div class="ra-proc-ring"></div>
+                <div class="ra-proc-ticks">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+        <div class="c2 ra-chart-card"></div>
+        <div class="c3 ra-chart-card"></div>
+    </div>
+
+    <canvas class="ra-home-neon-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-content">
+        <h1 class="hero-title">Premium Excel Templates for Business & Productivity</h1>
+        <p class="hero-subtitle">
+            Automate your workflow, analyze data faster, and make smarter decisions with our ready‑made Excel tools.
+        </p>
+
+        <a href="{% url 'template-list' %}" class="btn-neo hero-btn">
+            Browse Excel Templates
+        </a>
+    </div>
+</div>
+
+
+<!-- ========================= -->
+<!-- ORIGINAL WELCOME SECTION -->
+<!-- ========================= -->
+<div class="welcome-post" data-aos="fade-up">
+    <h1 class="welcome">Welcome to RogerAnalyst</h1>
+
+    <div class="welcome">
+        <img src="{% static 'images/logo1.png' %}"
+             style="height: 7rem; max-height: 7rem; min-width: 10rem; max-width: 10rem;"
+             alt="Our portfolio"
+             class="Welcome-img">
+
+        <h2 class="portfolio-title">There is no Future if we don't make good use of Data</h2>
+    </div>
+
+    <p class="welcome-description">
+        Here you will get high quality data analysis services for Affordable price at fast rate.
+    </p>
+</div>
+
+
+<!-- ========================= -->
+<!-- FEATURED TEMPLATES -->
+<!-- ========================= -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4" data-aos="fade-down">Featured Excel Templates</h2>
+
+    <div class="row g-4">
+        {% for t in featured_templates %}
+        <div class="col-md-4 col-sm-6" data-aos="zoom-in">
+            <div class="featured-card">
+
+                <a href="{% url 'template-detail' t.slug %}">
+                    <img src="{{ t.preview_image.url }}"
+                         alt="{{ t.title }}"
+                         class="featured-img"
+                         loading="lazy">
+                </a>
+
+                <div class="featured-body">
+                    <h4 class="featured-title">{{ t.title }}</h4>
+                    <p class="featured-desc">{{ t.short_description|truncatewords:15 }}</p>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price-badge">${{ t.price_usd }}</span>
+                        <a href="{% url 'template-detail' t.slug %}" class="btn-glass-sm">View</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'template-list' %}" class="btn-neo">View All Templates</a>
+    </div>
+</div>
+
+
+<!-- ========================= -->
+<!-- SERVICES SECTION -->
+<!-- ========================= -->
+<div class="service-post" data-aos="fade-up">
+    <a href="{% url 'services-list' %}">
+        <img src="{% static 'images/service-banner.png' %}"
+             alt="Our Services"
+             class="service-img">
+        <h2 class="service-title">Explore Data Analysis Services</h2>
+    </a>
+    <p class="service-description">
+        Discover services that I offer and how I can help you.
+    </p>
+</div>
+
+
+<!-- ========================= -->
+<!-- ANIMATED INFO CARDS -->
+<!-- ========================= -->
+<div class="container mt-5">
+    <h2 class="text-center mb-4" data-aos="fade-down">Why Choose RogerAnalyst?</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4" data-aos="fade-up">
+            <div class="info-card">
+                <i class="fa-solid fa-bolt info-icon"></i>
+                <h4>Instant Productivity</h4>
+                <p>Start working immediately with ready‑to‑use dashboards and calculators.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+            <div class="info-card">
+                <i class="fa-solid fa-shield info-icon"></i>
+                <h4>Trusted & Secure</h4>
+                <p>Secure download links and verified payments for peace of mind.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="info-card">
+                <i class="fa-solid fa-chart-line info-icon"></i>
+                <h4>Business‑Ready</h4>
+                <p>Designed for entrepreneurs, analysts, and teams who need results fast.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ========================= -->
+<!-- PORTFOLIO SECTION -->
+<!-- ========================= -->
+<div class="portfolio-post" data-aos="fade-up">
+    <a href="{% url 'portfolio' %}">
+        <img src="{% static 'images/portfolio-banner.png' %}"
+             style="height: 7rem; max-height: 7rem; min-width: 10rem; max-width: 10rem;"
+             alt="Our portfolio"
+             class="portfolio-img">
+        <h2 class="portfolio-title">View My Previous Work</h2>
+    </a>
+    <p class="portfolio-description">
+        Get to see what I've done before and build confidence with me.
+    </p>
+</div>
+
+
+<!-- ========================= -->
+<!-- BLOG POSTS (unchanged) -->
+<!-- ========================= -->
+{% for post in posts %}
+<article class="media content-section" data-aos="fade-up">
+    <div class="author">
+        <img class="rounded-circle article-img"
+             src="{{ post.author.profile.image.url }}"
+             style="height: 2.5rem; min-width: 2.5rem; max-width: 2.5rem; margin-right: 70%">
+        <div class="media-body">
+            <div class="article-metadata">
+                <a class="mr-2" href="{% url 'user-posts' post.author.username %}">{{ post.author }}</a>
+                <small class="text-muted">{{ post.date_posted|date:"F d, Y" }}</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2><a class="article-title" href="{% url 'post-detail' post.id %}">{{ post.title }}</a></h2>
+        <p class="article-content">{{ post.content }}</p>
+
+        {% if post.image %}
+        <img src="{{ post.image.url }}" class="img-fluid rounded mt-2" alt="Post image">
+        {% endif %}
+
+        {% if post.video %}
+        <video controls width="100%" class="mt-2">
+            <source src="{{ post.video.url }}" type="video/mp4">
+        </video>
+        {% endif %}
+
+        {% if post.document %}
+        <a href="{{ post.document.url }}" class="btn btn-outline-primary btn-sm mt-2">Download document</a>
+        {% endif %}
+    </div>
+</article>
+{% endfor %}
+
+{% endblock content %}

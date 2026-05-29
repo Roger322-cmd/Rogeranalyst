@@ -1,0 +1,549 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Dashboard: {{ dataset.name }}</h2>
+
+    <div class="mb-3">
+        <a href="{% url 'excel_download_excel' dataset.pk %}" class="btn btn-success btn-sm">Download Cleaned Excel</a>
+        {% comment %}
+        <!-- <a href="{% url 'excel_export_pdf' dataset.pk %}" class="btn btn-danger btn-sm">Download Dashboard PDF</a> 
+        <a href="{% url 'excel_export_pptx' dataset.pk %}" class="btn btn-warning btn-sm">Download Dashboard PPTX</a> -->
+        {% endcomment %}
+        <a href="{% url 'excel_upload' %}" class="btn btn-secondary btn-sm">Upload Another File</a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-bg-light mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Rows</h5>
+                    <p class="card-text fs-4">{{ schema.row_count|default:"-" }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card text-bg-light mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Columns</h5>
+                    <p class="card-text">
+                        {% for col in schema.columns %}
+                            <span class="badge bg-primary me-1">{{ col.name }}</span>
+                        {% endfor %}
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <h4>Workbook (Excel-like) SUMIF/COUNTIF/AverageIF/MedianIF</h4>
+    <p class="text-muted">Build a formula using dataset columns. Range/criteria/sum_range are columns; criteria values come from distinct values.</p>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label">Function</label>
+                    <select id="wb-function" class="form-select">
+                        <option value="">-- Select --</option>
+                        <option value="sumif">SUMIF(range, criteria, sum_range)</option>
+                        <option value="countif">COUNTIF(range, criteria)</option>
+                        <option value="averageif">AVERAGEIF(range, criteria, average_range)</option>
+                        <option value="medianif">MEDIANIF(range, criteria, median_range)</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Range column (data to aggregate / count)</label>
+                    <select id="wb-range-column" class="form-select">
+                        <option value="">-- Select --</option>
+                        {% for col in schema.columns %}
+                            <option value="{{ col.name }}">{{ col.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Criteria column</label>
+                    <select id="wb-criteria-column" class="form-select">
+                        <option value="">-- Select --</option>
+                        {% for col in schema.columns %}
+                            <option value="{{ col.name }}">{{ col.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Operator</label>
+                    <select id="wb-operator" class="form-select">
+                        <option value="=">Equals (=)</option>
+                        <option value="!=">Not equals (!=)</option>
+                        <option value=">">Greater than (>)</option>
+                        <option value="<">Less than (<)</option>
+                        <option value=">=">Greater or equal (>=)</option>
+                        <option value="<=">Less or equal (<=)</option>
+                        <option value="contains">Contains</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Criteria value (distinct)</label>
+                    <select id="wb-criteria-value" class="form-select">
+                        <option value="">-- Select --</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3" id="wb-sum-range-wrap">
+                    <label class="form-label">Sum / Average / Median range column</label>
+                    <select id="wb-sum-range-column" class="form-select">
+                        <option value="">-- Select --</option>
+                        {% for col in schema.columns %}
+                            <option value="{{ col.name }}">{{ col.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Row subset</label>
+                    <select id="wb-row-subset-type" class="form-select">
+                        <option value="all">All rows</option>
+                        <option value="top">Top N rows</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3" id="wb-row-subset-n-wrap">
+                    <label class="form-label">N (for Top N)</label>
+                    <input id="wb-row-subset-n" type="number" class="form-control" min="1" value="100" />
+                </div>
+
+                <div class="col-md-12">
+                    <button id="wb-compute" type="button" class="btn btn-primary">Compute</button>
+                    <div id="wb-result" class="mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h4>Calculator</h4>
+    <p class="text-muted">Type a request like "Calculate median for price" or use the quick actions below.</p>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label">Your request</label>
+                    <input id="calc-text" type="text" class="form-control" placeholder="e.g. Calculate median for price" />
+                    <small class="text-muted">Tip: also works with "Calculate sum", "Find minimum", "Sort by date", "Count rows", and COUNTIF/SUMIF/AVERAGEIF/MEDIANIF.</small>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Quick action</label>
+                    <select id="calc-action" class="form-select">
+                        <option value="">-- Select --</option>
+                        <optgroup label="Statistics">
+                            <option value="average">Calculate average</option>
+                            <option value="median">Calculate median</option>
+                            <option value="sum">Calculate sum</option>
+                            <option value="min">Find minimum value</option>
+                            <option value="max">Find maximum value</option>
+                            <option value="count_rows">Count rows</option>
+
+                            <optgroup label="IF functions">
+                                <option value="countif">COUNTIF (count if)</option>
+                                <option value="sumif">SUMIF (sum if)</option>
+                                <option value="averageif">AVERAGEIF (average if)</option>
+                                <option value="medianif">MEDIANIF (median if)</option>
+                            </optgroup>
+                        </optgroup>
+                        <!--<optgroup label="Sort & Filter">
+                            <option value="sort_by_date">Sort by date</option>
+                            <option value="sort_by_column">Sort by column</option>
+                        </optgroup>
+                        <optgroup label="Charts">
+                            <option value="bar_chart">Bar chart</option>
+                            <option value="pie_chart">Pie chart</option>
+                            <option value="line_chart">Line chart</option>
+                            <option value="scatter_chart">Scatter chart</option>
+                        </optgroup>-->
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <button id="calc-run" type="button" class="btn btn-primary w-100">Calculate</button>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+                <div class="col-md-3">
+                    <label class="form-label">Column (numeric/text)</label>
+                    <select id="calc-column" class="form-select">
+                        <option value="">-- Select column --</option>
+                        {% for col in schema.columns %}
+                            <option value="{{ col.name }}">{{ col.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Value column (for line chart)</label>
+                    <select id="calc-value-column" class="form-select">
+                        <option value="">-- Select numeric column --</option>
+                        {% for col in schema.columns %}
+                            {% if col.type == "numeric" %}
+                                <option value="{{ col.name }}">{{ col.name }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Date column (for sorting)</label>
+                    <select id="calc-date-column" class="form-select">
+                        <option value="">-- Select date column --</option>
+                        {% for col in schema.columns %}
+                            {% if col.type == "date" %}
+                                <option value="{{ col.name }}">{{ col.name }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label">Y-axis (for scatter)</label>
+                    <select id="calc-y-column" class="form-select">
+                        <option value="">-- Select numeric column --</option>
+                        {% for col in schema.columns %}
+                            {% if col.type == "numeric" %}
+                                <option value="{{ col.name }}">{{ col.name }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-1">
+                <div class="col-md-4">
+                    <label class="form-label">Optional filter (simple equals)</label>
+                    <div class="d-flex gap-2">
+                        <select id="calc-filter-column" class="form-select">
+                            <option value="">-- Column --</option>
+                            {% for col in schema.columns %}
+                                <option value="{{ col.name }}">{{ col.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <input id="calc-filter-value" type="text" class="form-control" placeholder="e.g. West" />
+                    </div>
+                    <small class="text-muted">This applies before calculating (filter_column == filter_value).</small>
+                </div>
+            </div>
+
+            <hr>
+            <div id="calc-result" class="mt-2"></div>
+        </div>
+    </div>
+
+    <h4>Charts</h4>
+    <div class="alert alert-light border mb-3">
+
+        <div class="fw-semibold mb-2">Chart size</div>
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Width (px)</label>
+                <input id="chart-width" type="number" class="form-control" min="200" value="600" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Height (px)</label>
+                <input id="chart-height" type="number" class="form-control" min="150" value="380" />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Apply</label>
+                <select id="chart-resize-scope" class="form-select">
+                    <option value="all" selected>All charts</option>
+                    <option value="current">Current chart only</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button id="chart-apply-size" class="btn btn-outline-primary w-100" type="button">Apply size</button>
+            </div>
+        </div>
+        <div class="form-text">This controls chart canvas dimensions (all charts on this dashboard).</div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <label class="form-label">Pie chart - Slice column</label>
+            <select id="pie-slice-column" class="form-select">
+
+
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "text" or col.type == "categorical" or col.type == "date" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Pie chart - Top N</label>
+            <input id="pie-top-n" type="number" class="form-control" min="1" value="10" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Pie chart - Metric</label>
+            <select id="pie-metric-mode" class="form-select">
+                <option value="count" selected>Count rows</option>
+                <option value="sum">Sum numeric</option>
+                <option value="average">Average numeric</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Pie chart - Metric column</label>
+            <select id="pie-metric-column" class="form-select">
+                <option value="">-- Select numeric --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Pie chart - Optional filter (simple equals)</label>
+            <div class="d-flex gap-2">
+                <select id="pie-filter-column" class="form-select">
+                    <option value="">-- Column (optional) --</option>
+                    {% for col in schema.columns %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endfor %}
+                </select>
+                <input id="pie-filter-value" type="text" class="form-control" placeholder="e.g. West" />
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3" style="margin-top:8px;">
+        <div class="col-md-6 mb-3">
+            <div class="row mb-3">
+                <div class="col-md-12 mb-3">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <!-- Pie controls are above -->
+        </div>
+
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <label class="form-label">Bar chart - X axis (category)</label>
+            <select id="bar-x-axis" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    <option value="{{ col.name }}">{{ col.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Bar chart - Y axis (numeric)</label>
+            <select id="bar-y-axis" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Top N categories (by highest Y)</label>
+            <input id="bar-top-n" type="number" class="form-control" min="1" value="20" />
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Stacked bars: compare multiple Y columns</label>
+            <select id="bar-stack-mode" class="form-select">
+                <option value="single" selected>Single Y (one series)</option>
+                <option value="stack">Stacked (multiple Y)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="form-label">Stacked Y columns (select 2+)</label>
+            <select id="bar-stack-y-columns" class="form-select" multiple size="6">
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <small class="text-muted">Used only when Stack mode is enabled.</small>
+        </div>
+        <div class="col-md-6" id="barChartWrap" style="display:block;">
+            <canvas id="barChart"></canvas>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <canvas id="barChartClustered"></canvas>
+            <div class="form-text">Clustered column chart (top N by highest Y). Controlled by the same Bar chart selectors.</div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <canvas id="textChart"></canvas>
+        </div>
+    </div>
+
+    <hr>
+
+    <h4>Advanced Charts</h4>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label class="form-label">Time-series column (date)</label>
+            <select id="timeseries-date-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "date" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Value column (numeric)</label>
+            <select id="timeseries-value-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-2">
+        <div class="col-md-12">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="text-muted">
+                    Granularity:
+                    <span id="timeseries-granularity-label" class="fw-semibold">Day</span>
+                </div>
+                <div class="d-flex gap-2">
+                    <button id="timeseries-drill-up" type="button" class="btn btn-outline-secondary btn-sm">Drill up</button>
+                    <button id="timeseries-drill-down" type="button" class="btn btn-outline-secondary btn-sm">Drill down</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <canvas id="timeseriesChart"></canvas>
+        </div>
+    </div>
+
+    <input type="hidden" id="timeseries-granularity" value="day" />
+
+
+
+    <hr>
+
+    <h4>Multi-column Comparison</h4>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label class="form-label">Select numeric columns</label>
+            <select id="multi-numeric-select" class="form-select" multiple size="6">
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            <small class="text-muted">Hold CTRL to select multiple</small>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <canvas id="multiNumericChart"></canvas>
+        </div>
+    </div>
+
+    <hr>
+
+    <h4>Scatter Plot (X vs Y)</h4>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <label class="form-label">X-axis (numeric)</label>
+            <select id="scatter-x-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="col-md-4">
+            <label class="form-label">Y-axis (numeric)</label>
+            <select id="scatter-y-select" class="form-select">
+                <option value="">-- Select --</option>
+                {% for col in schema.columns %}
+                    {% if col.type == "numeric" %}
+                        <option value="{{ col.name }}">{{ col.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <canvas id="scatterChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<link rel="stylesheet" href="{% static 'excel_service/css/dashboard_charts.css' %}?v=3">
+
+    <script>
+        window.DATASET_ID = "{{ dataset.id }}";
+        window.SCHEMA = {{ schema_json|safe }};
+        (function() {
+
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        window.CSRF_TOKEN = getCookie('csrftoken') || '';
+        console.log('CSRF_TOKEN loaded:', window.CSRF_TOKEN ? 'present' : 'missing');
+        console.log('DATASET_ID:', window.DATASET_ID);
+    })();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+<script src="{% static 'excel_service/js/dashboard.js' %}?v=3"></script>
+
+{% endblock %}
+

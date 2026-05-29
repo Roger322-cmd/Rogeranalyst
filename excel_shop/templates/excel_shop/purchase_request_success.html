@@ -1,0 +1,28 @@
+{% extends "RogerAnalyst/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+        <div class="col-md-8" data-aos="fade-up">
+            <div class="content-section">
+                <h3>Thank you!</h3>
+                <p class="mt-3">
+                    Your request to purchase <strong>{{ item.title }}</strong> has been received.
+                </p>
+                <p class="text-muted">
+                    We will confirm your payment and then send a secure download link to your email.
+                    If you paid via PayPal and the confirmation is automatic, you’ll also see the download link directly after payment.
+                </p>
+
+                <a href="{% url 'template-list' %}" class="btn btn-secondary mt-3">
+                    Back to Templates
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

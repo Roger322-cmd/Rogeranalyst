@@ -1,0 +1,25 @@
+{% extends "RogerAnalyst/base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-3">{{ category.name }}</h2>
+    <div class="row">
+        {% for s in category.services.all %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <a href="{% url 'service-detail' s.slug %}">
+                            <div class="card-detail">
+                                <h5><!--- <a href="{% url 'service-detail' s.slug %}"> ---->{{ s.title }}</h5>
+                                <p class="mb-1">{{ s.description|truncatechars:140 }}</p>
+                                <div><strong>{{ s.currency }} {{ s.price }}</strong></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No services yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
