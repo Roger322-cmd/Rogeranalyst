@@ -120,6 +120,7 @@ if not DEBUG:
 # MIDDLEWARE
 # ---------------------------------------------------------
 MIDDLEWARE = [
+    "myportfolio.johon.JohonHeaderMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "RogerAnalyst.csp_middleware.ContentSecurityPolicyMiddleware",
     "RogerAnalyst.middleware.PermissionsPolicyMiddleware",
