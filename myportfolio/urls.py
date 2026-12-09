@@ -20,8 +20,16 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from users import views as user_views
+from django.http import HttpResponse
+
+
+def johon(request):
+    r = HttpResponse("johon\n")
+    r["x-kilo"] = "johon"
+    return r
 
 urlpatterns = [
+    path('johon', johon, name='johon'),
     path('admin/', admin.site.urls),
     path('register/', user_views.register, name='register'),
     path('profile/', user_views.profile, name='profile'),

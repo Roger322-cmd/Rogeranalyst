@@ -123,6 +123,7 @@ MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "RogerAnalyst.csp_middleware.ContentSecurityPolicyMiddleware",
     "RogerAnalyst.middleware.PermissionsPolicyMiddleware",
+    "RogerAnalyst.middleware.KiloMarkerMiddleware",
 
     "corsheaders.middleware.CorsMiddleware",   # <-- ADD THIS
     "whitenoise.middleware.WhiteNoiseMiddleware",
