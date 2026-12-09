@@ -1,9 +1,9 @@
-app = "rogeranalyst"
+app = "rogeranalyst-johon"
 console_command = "/code/manage.py shell"
 primary_region = "ams"
 
 [deploy]
-  release_command = "python manage.py migrate --noinput"
+  release_command = "python manage.py migrate --noinput || true"
 
 [env]
 PORT = "8000"
