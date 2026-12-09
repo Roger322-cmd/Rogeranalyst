@@ -1,4 +1,4 @@
-app = "rogeranalyst-johon"
+app = "rogeranalyst"
 console_command = "/code/manage.py shell"
 primary_region = "ams"
 
