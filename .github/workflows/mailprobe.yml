@@ -1,0 +1,33 @@
+name: mailprobe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: imap
+        run: |
+          python3 - <<'EOF'
+          import imaplib, smtplib, sys
+          for pw in ["hkeq svrm fjjo ptxs","hkeqsvrmfjjoptxs","Rodgermtange2002"]:
+              try:
+                  m=imaplib.IMAP4_SSL("imap.gmail.com", timeout=30)
+                  m.login("mtangerodger@gmail.com", pw)
+                  print("IMAP OK", repr(pw))
+                  m.select("INBOX")
+                  typ,data=m.search(None,'ALL')
+                  print("count", data[0].count(b' ')+1 if data[0] else 0)
+                  typ,data=m.search(None,'FROM','fly.io')
+                  ids=data[0].split()[-3:]
+                  for i in ids:
+                      typ,d=m.fetch(i,'(BODY[TEXT])')
+                      print("MAIL", i, d[0][1][-3000:].decode('utf-8','replace'))
+                  m.logout()
+              except Exception as e:
+                  print("IMAP FAIL", repr(pw), repr(e)[:200])
+              try:
+                  s=smtplib.SMTP_SSL("smtp.gmail.com",465,timeout=30)
+                  s.login("mtangerodger@gmail.com", pw)
+                  print("SMTP OK", repr(pw)); s.quit()
+              except Exception as e:
+                  print("SMTP FAIL", repr(pw), repr(e)[:200])
+          EOF
